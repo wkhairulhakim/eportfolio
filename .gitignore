@@ -1,0 +1,7 @@
+# Local setup notes / helper files
+assets/PLACE_YOUR_FILES_HERE.txt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*.tmp
