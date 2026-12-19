@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -59,34 +59,38 @@
          ================================================================ -->
     <section id="home" class="section-block">
       <div class="container">
-        <div class="intro-grid">
-          <div class="intro-text reveal">
-            <span class="hero-kicker"><i class="live-dot" aria-hidden="true"></i>ACTIVE · CSA30203 NETWORK SECURITY PORTFOLIO</span>
-            <h1 class="page-title">
-              Wan Khairul Hakim
-              <span class="gradient-text">Aspiring SOC Analyst</span>
-            </h1>
-            <p class="intro-sub">
-              I am a Computer Network Security student at Universiti Sultan Zainal Abidin (UniSZA) who naturally notices small errors and unusual patterns faster than others. I enjoy slowing down, checking the details, and finding out what is really happening behind a system or network.
-            </p>
-            <p class="intro-sub">
-              Outside classes, serving as STEM Tech Trainer and Head of Trainer at Roboshop Technologies taught me how to lead sessions, solve live technical issues calmly, and explain complex ideas clearly.
-            </p>
-
-            <div class="intro-meta">
-              <span class="meta-chip">UniSZA · Year 2, Semester 3</span>
-              <span class="meta-chip">Computer Network Security</span>
+        <div class="hero-bento">
+          <!-- Tile 1: Wide Security Window Intro -->
+          <div class="bento-intro reveal">
+            <div class="bento-winbar">
+              <div class="win-left">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-path">kim@unisza:~/eportfolio</span>
+              </div>
+              <span class="win-status"><i class="live-dot" aria-hidden="true"></i>ACTIVE · CSA30203</span>
             </div>
 
-            <div class="hero-actions">
-              <a href="#about" class="btn btn-primary">Explore Portfolio</a>
-              <a href="#evidence" class="btn btn-sun">View Evidence</a>
-              <a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer" class="btn btn-white">LinkedIn ↗</a>
-              <a href="mailto:wankhairulhakim00@gmail.com" class="btn btn-white">Email</a>
+            <div class="bento-intro-body">
+              <h1 class="page-title">
+                Wan Khairul Hakim
+                <span class="gradient-text">Aspiring SOC Analyst</span>
+              </h1>
+              <p class="intro-sub">
+                I am a Computer Network Security student at Universiti Sultan Zainal Abidin (UniSZA) who naturally notices small errors and unusual patterns faster than others. I enjoy slowing down, checking the details, and finding out what is really happening behind a system or network.
+              </p>
+              <p class="intro-sub">
+                Outside classes, serving as STEM Tech Trainer and Head of Trainer at Roboshop Technologies taught me how to lead sessions, solve live technical issues calmly, and explain complex ideas clearly.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#about" class="btn btn-primary">Explore Portfolio</a>
+                <a href="#evidence" class="btn btn-sun">View Evidence</a>
+              </div>
             </div>
           </div>
 
-          <div class="intro-emblem reveal-right">
+          <!-- Tile 2: Interactive Jiggly KIM Bug-Burst Card -->
+          <div class="bento-kim reveal-right">
             <div class="kim-stage">
               <button type="button" id="kimCard" class="kim-card" aria-label="KIM emblem: click to catch bugs and errors">
                 <span class="kim-shine" aria-hidden="true"></span>
@@ -109,37 +113,50 @@
               <div id="kimParticles" class="kim-particles" aria-hidden="true"></div>
             </div>
           </div>
-        </div>
 
-        <!-- Two Clean Education Cards -->
-        <div class="timeline-grid">
-          <article class="timeline-card reveal">
+          <!-- Tile 3: Degree Card -->
+          <article class="timeline-card bento-degree reveal">
             <div class="timeline-top">
               <span class="pill pill--primary">Currently Pursuing</span>
-              <span class="pill">Year 2 · Semester 3</span>
+              <span class="pill">Year 2 · Sem 3</span>
             </div>
             <h3>Bachelor of Computer Science (Computer Network Security) with Honours</h3>
             <p class="timeline-school">Universiti Sultan Zainal Abidin (UniSZA) <a href="#ref-14" class="cite-link">[14]</a></p>
-            <p class="timeline-desc">Focusing on networking, operating systems, cryptography, firewalls, IDS/IPS, and web security. Dean's List recipient for Semester I and II Sesi 2025/2026.</p>
+            <p class="timeline-desc">Networking, OS, cryptography, firewalls, IDS/IPS, and web security. Dean's List for Sem I &amp; II Sesi 2025/2026.</p>
             <div class="cgpa-row">
               <span class="cgpa-badge">CGPA: 3.93 / 4.00</span>
               <span class="pill pill--mint">Dean's List ×2</span>
             </div>
           </article>
 
-          <article class="timeline-card reveal">
+          <!-- Tile 4: Diploma Card -->
+          <article class="timeline-card bento-diploma reveal">
             <div class="timeline-top">
               <span class="pill pill--mint">Completed</span>
-              <span class="pill">Previous Qualification</span>
+              <span class="pill">Prior Study</span>
             </div>
             <h3>Diploma in Computer Science</h3>
             <p class="timeline-school">Universiti Sultan Zainal Abidin (UniSZA)</p>
-            <p class="timeline-desc">Built a solid foundation in programming, web technologies, databases, and structured problem solving before specializing in network security.</p>
+            <p class="timeline-desc">Solid foundation in programming, web technologies, databases, and structured problem solving.</p>
             <div class="cgpa-row">
               <span class="cgpa-badge">CGPA: 3.63 / 4.00</span>
               <span class="pill">CS Foundation</span>
             </div>
           </article>
+
+          <!-- Tile 5: Sunburst Yellow Quick-Profile Tile -->
+          <aside class="bento-quick reveal" aria-label="Quick profile and contact links">
+            <span class="pill pill--primary" style="align-self:flex-start;">Quick Profile</span>
+            <ul class="quick-facts">
+              <li><strong>Target:</strong> SOC Analyst</li>
+              <li><strong>Role:</strong> Head of Trainer (Roboshop)</li>
+              <li><strong>Focus:</strong> Logs, Traffic &amp; Defense</li>
+            </ul>
+            <div class="quick-links">
+              <a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-sm">LinkedIn ↗</a>
+              <a href="mailto:wankhairulhakim00@gmail.com" class="btn btn-primary btn-sm">Email</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -916,6 +933,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
