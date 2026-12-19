@@ -235,4 +235,81 @@
       if (event.key === 'ArrowRight') renderModal(activeIndex + 1);
     });
   }
+
+  /* ------------------------------------------------------------------------
+     6. Interactive Jiggly KIM Card & Click-to-Burst "Errors & Bugs"
+     ------------------------------------------------------------------------ */
+  const kimCard = document.getElementById('kimCard');
+  const kimParticles = document.getElementById('kimParticles');
+  const kimBugCounter = document.getElementById('kimBugCounter');
+
+  if (kimCard && kimParticles) {
+    const bugPool = [
+      { label: 'BUG FOUND!', icon: '🐛', tone: 'coral' },
+      { label: 'ERR 404', icon: '⚠', tone: 'sun' },
+      { label: 'SYN FLOOD', icon: '⚡', tone: 'lavender' },
+      { label: '0xDEAD', icon: '👾', tone: 'coral' },
+      { label: 'ALERT!', icon: '🚨', tone: 'sun' },
+      { label: 'SQLi BLOCKED', icon: '🛡', tone: 'mint' },
+      { label: 'MALWARE!', icon: '🦠', tone: 'coral' },
+      { label: 'PKT DROP', icon: '📡', tone: 'white' },
+      { label: 'ANOMALY!', icon: '🔍', tone: 'lavender' },
+      { label: 'PORT SCAN', icon: '⚡', tone: 'sun' },
+      { label: 'CVE PATCHED', icon: '✅', tone: 'mint' },
+    ];
+
+    let totalClicks = 0;
+
+    kimCard.addEventListener('click', () => {
+      totalClicks += 1;
+
+      if (kimBugCounter) {
+        kimBugCounter.textContent = `BUGS CAUGHT: ${totalClicks}`;
+        kimBugCounter.classList.add('is-counting');
+      }
+
+      if (prefersReducedMotion) return;
+
+      // Retrigger elastic jiggle + subtle glitch flash
+      kimCard.classList.remove('is-jiggling');
+      void kimCard.offsetWidth;
+      kimCard.classList.add('is-jiggling');
+
+      // Cap simultaneous active particles to keep DOM crisp on rapid clicks
+      const existing = kimParticles.querySelectorAll('.bug-particle');
+      if (existing.length > 28) {
+        for (let i = 0; i < existing.length - 28; i += 1) {
+          existing[i].remove();
+        }
+      }
+
+      const burstCount = 7;
+      for (let i = 0; i < burstCount; i += 1) {
+        const pick = bugPool[Math.floor(Math.random() * bugPool.length)];
+        const el = document.createElement('span');
+        el.className = pick.tone === 'white'
+          ? 'bug-particle'
+          : `bug-particle bug-particle--${pick.tone}`;
+        el.textContent = `${pick.icon} ${pick.label}`;
+
+        // Spread particles evenly around the card (biased slightly upward)
+        const baseAngle = (-Math.PI * 0.92) + (i / (burstCount - 1)) * (Math.PI * 1.84);
+        const jitter = (Math.random() - 0.5) * 0.35;
+        const angle = baseAngle + jitter;
+        const distance = 115 + Math.random() * 58;
+        const tx = Math.round(Math.cos(angle) * distance);
+        const ty = Math.round(Math.sin(angle) * distance * 0.85);
+        const peakY = Math.round(Math.min(ty, -40) - 30 - Math.random() * 35);
+        const rot = Math.round((Math.random() - 0.5) * 34);
+
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.style.setProperty('--peak-y', `${peakY}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+
+        kimParticles.appendChild(el);
+        window.setTimeout(() => el.remove(), 1250);
+      }
+    });
+  }
 })();
