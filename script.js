@@ -242,6 +242,7 @@
   const kimCard = document.getElementById('kimCard');
   const kimParticles = document.getElementById('kimParticles');
   const kimBugCounter = document.getElementById('kimBugCounter');
+  const kimClickSticker = document.getElementById('kimClickSticker');
 
   if (kimCard && kimParticles) {
     const bugPool = [
@@ -266,6 +267,10 @@
       if (kimBugCounter) {
         kimBugCounter.textContent = `BUGS CAUGHT: ${totalClicks}`;
         kimBugCounter.classList.add('is-counting');
+      }
+
+      if (kimClickSticker && totalClicks === 1) {
+        kimClickSticker.textContent = '⚡ CLICK AGAIN!';
       }
 
       if (prefersReducedMotion) return;
