@@ -3,395 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wan Khairul Hakim | CSA30203 E-Portfolio — Aspiring SOC Analyst</title>
+  <title>KIM | Wan Khairul Hakim · CSA30203 E-Portfolio</title>
   <meta name="description" content="CSA30203 Individual E-Portfolio of Wan Khairul Hakim bin Wan Kaswadi (UniSZA), Computer Network Security student and aspiring SOC Analyst.">
 
-  <!-- Color scheme + immediate FOUC-prevention script (Modern Web Guidance) -->
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
-    } catch (e) {}
-  </script>
-
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Scroll Progress Indicator -->
+  <!-- Scroll Progress Bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Sticky Glassmorphic Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="Wan Khairul Hakim — Home">
-        <span class="brand-mark" aria-hidden="true">WKH</span>
-        <span class="brand-text">
-          <span class="brand-name">Khairul Hakim</span>
-          <span class="brand-sub">CSA30203 · E-PORTFOLIO</span>
-        </span>
+  <!-- Subtle Geometric Background Layer -->
+  <div class="security-bg" aria-hidden="true">
+    <svg class="bg-icon bg-icon--1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <svg class="bg-icon bg-icon--2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <svg class="bg-icon bg-icon--3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    <svg class="bg-icon bg-icon--4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9"/><circle cx="12" cy="12" r="3"/></svg>
+    <svg class="bg-icon bg-icon--5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/></svg>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-wrap" aria-label="KIM Home">
+        <span class="kim-logo">KIM</span>
+        <span class="matric-pill">086240</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#profile">Profile</a>
-        <a href="#education">Journey</a>
-        <a href="#career-exploration">Careers</a>
-        <a href="#selected-career">SOC Role</a>
-        <a href="#future-prospects">Trends</a>
-        <a href="#skills-gaps">Skills</a>
-        <a href="#development-plan">Plan</a>
-        <a href="#reflection">Reflection</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#references">Sources</a>
-      </nav>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
 
-      <div class="header-actions">
-        <!-- Print / Save PDF shortcut -->
-        <button type="button" id="printBtn" class="icon-btn" aria-label="Print or save portfolio as PDF" title="Print / Save PDF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9"/>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-            <rect x="6" y="14" width="12" height="8"/>
-          </svg>
-        </button>
-
-        <!-- Two-state accessible color-scheme toggle -->
-        <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-label="Toggle color theme">
-          <span class="theme-option theme-to-dark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <span class="sr-only">Switch to dark theme</span>
-          </span>
-          <span class="theme-option theme-to-light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-            </svg>
-            <span class="sr-only">Switch to light theme</span>
-          </span>
-        </button>
-
-        <button type="button" id="menuToggle" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="6" x2="20" y2="6"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="18" x2="20" y2="18"/>
-          </svg>
-        </button>
-      </div>
+      <ul id="navLinks" class="nav-links" aria-label="Primary navigation">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#future">Future</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#plan">Plan</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#references">Sources</a></li>
+      </ul>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Site navigation">
-    <nav aria-label="Mobile navigation">
-      <a href="#home"><span class="nav-num">00</span> Home</a>
-      <a href="#profile"><span class="nav-num">01</span> Profile</a>
-      <a href="#education"><span class="nav-num">02</span> Journey</a>
-      <a href="#career-exploration"><span class="nav-num">03</span> Careers</a>
-      <a href="#selected-career"><span class="nav-num">04</span> SOC Role</a>
-      <a href="#future-prospects"><span class="nav-num">05</span> Trends</a>
-      <a href="#skills-gaps"><span class="nav-num">06</span> Skills &amp; Gaps</a>
-      <a href="#development-plan"><span class="nav-num">07</span> Action Plan</a>
-      <a href="#reflection"><span class="nav-num">08</span> Reflection</a>
-      <a href="#evidence"><span class="nav-num">09</span> Evidence</a>
-      <a href="#references"><span class="nav-num">10</span> References</a>
-    </nav>
-  </div>
-
   <main id="main-content">
     <!-- ================================================================
-         HERO SECTION
+         HERO & EDUCATION
          ================================================================ -->
-    <section id="home" class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <canvas id="telemetryCanvas" aria-hidden="true"></canvas>
-
+    <section id="home" class="section-block">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>CSA30203 E-PORTFOLIO · INTERNSHIP TARGET: OCT 2027</span>
+        <div class="intro-grid">
+          <div class="intro-text reveal">
+            <span class="hero-kicker">CSA30203 · Individual E-Portfolio</span>
+            <h1 class="page-title">
+              Wan Khairul Hakim
+              <span class="gradient-text">Aspiring SOC Analyst</span>
+            </h1>
+            <p class="intro-sub">
+              I am a Computer Network Security student at Universiti Sultan Zainal Abidin (UniSZA) who naturally notices small errors and unusual patterns faster than others. I enjoy slowing down, checking the details, and finding out what is really happening behind a system or network.
+            </p>
+            <p class="intro-sub">
+              Outside classes, serving as STEM Tech Trainer and Head of Trainer at Roboshop Technologies taught me how to lead sessions, solve live technical issues calmly, and explain complex ideas clearly.
+            </p>
+
+            <div class="intro-meta">
+              <span class="meta-chip">UniSZA · Year 2, Semester 3</span>
+              <span class="meta-chip">Computer Network Security</span>
             </div>
 
-            <p class="hero-eyebrow">Aspiring SOC Analyst · Blue-Team Defense</p>
-            <h1 class="hero-title">Wan Khairul Hakim <span>bin Wan Kaswadi</span></h1>
-            <p class="hero-meta">MATRIC 086240 · Bachelor of Computer Science (Computer Network Security) with Honours · UniSZA</p>
-
-            <div class="hero-summary">
-              <p>I am a detail-oriented Year 2, Semester 3 Computer Network Security undergraduate at Universiti Sultan Zainal Abidin (UniSZA) with a strong instinct for catching subtle anomalies, misconfigurations, and errors before others notice them. Maintaining a <strong>3.93 / 4.00 CGPA</strong> alongside consecutive Dean's List awards and hands-on networking exposure from the <strong>NetworkPro Bootcamp</strong>, I aim to turn sharp observation into disciplined frontline cyber defense.</p>
-              <p>Beyond coursework, serving as <strong>STEM Tech Trainer and Head of Trainer at Roboshop Technologies</strong> strengthened my composure, live troubleshooting, and technical communication—qualities that translate directly into triaging alerts and escalating incidents inside a Security Operations Center (SOC).</p>
-            </div>
-
-            <div class="hero-cta">
-              <a href="#profile" class="btn btn-primary">
-                <span>Explore Portfolio</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a href="#evidence" class="btn btn-secondary">
-                <span>View Evidence Gallery</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-              </a>
-            </div>
-
-            <div class="hero-links">
-              <a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                <span>LinkedIn</span>
-              </a>
-              <a href="mailto:wankhairulhakim00@gmail.com" class="btn btn-ghost">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <span>wankhairulhakim00@gmail.com</span>
-              </a>
-              <button type="button" class="btn btn-ghost" data-copy-email="wankhairulhakim00@gmail.com">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copy Email</span>
-              </button>
+            <div class="hero-actions">
+              <a href="#about" class="btn btn-primary">Explore Portfolio</a>
+              <a href="#evidence" class="btn btn-sun">View Evidence</a>
+              <a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer" class="btn btn-white">LinkedIn ↗</a>
+              <a href="mailto:wankhairulhakim00@gmail.com" class="btn btn-white">Email</a>
             </div>
           </div>
 
-          <aside class="hero-aside" aria-label="Candidate snapshot card">
-            <div class="portrait-card">
-              <div class="portrait-topbar">
-                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>PROFILE · 086240.SEC</span>
-              </div>
-              <div class="portrait-frame">
-                <span class="reticle reticle--tl" aria-hidden="true"></span>
-                <span class="reticle reticle--tr" aria-hidden="true"></span>
-                <span class="reticle reticle--bl" aria-hidden="true"></span>
-                <span class="reticle reticle--br" aria-hidden="true"></span>
-                <img src="assets/profile.jpeg" alt="Portrait of Wan Khairul Hakim bin Wan Kaswadi" style="object-position:center 15%;">
-                <div class="portrait-fallback">
-                  <span class="monogram" aria-hidden="true">WKH</span>
-                  <strong>Wan Khairul Hakim</strong>
-                  <span class="hint">Drop portrait: assets/profile.jpeg</span>
-                </div>
-              </div>
-              <div class="portrait-caption">
-                <span>Detect · Analyze · Defend</span>
-                <strong>UniSZA · MY</strong>
-              </div>
+          <div class="intro-emblem reveal-right">
+            <div class="kim-card" aria-label="KIM personal brand emblem">
+              <span class="kim-spark kim-spark--1" aria-hidden="true">✦</span>
+              <span class="kim-spark kim-spark--2" aria-hidden="true">◆</span>
+              <div class="kim-wordmark">KIM</div>
+              <span class="kim-tag">SOC Analyst Path</span>
+              <span class="kim-sub">Detect · Analyze · Defend</span>
             </div>
-          </aside>
-        </div>
-
-        <div class="hero-kpis" aria-label="Key academic and career metrics">
-          <div class="kpi-card">
-            <div class="kpi-value kpi-value--emerald"><span data-count-to="3.93" data-decimals="2">3.93</span> / 4.00</div>
-            <div class="kpi-label">Current CGPA (Dean's List Sem 1 &amp; 2)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">Year 2 · Sem 3</div>
-            <div class="kpi-label">Week 12 · December 2026</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value kpi-value--accent"><span data-count-to="3" data-decimals="0">3</span> Pathways</div>
-            <div class="kpi-label">Blue-Team Triad Evaluated</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">Oct 2027</div>
-            <div class="kpi-label">Semester 5 Internship Target</div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ================================================================
-         01 / ACADEMIC BACKGROUND, INTERESTS & CAREER DIRECTION
-         ================================================================ -->
-    <section id="profile" class="section section--subtle">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">01 / Profile &amp; Direction</p>
-          <h2 class="section-title">Academic Background, Interests &amp; Career Direction</h2>
-          <p class="section-lead">Who I am today, what naturally holds my focus in computing, and the strengths I bring toward building a career in defensive network security.</p>
-        </header>
-
-        <div class="profile-top reveal">
-          <article class="card profile-narrative">
-            <h3>Professional Introduction</h3>
-            <p>My academic foundation started with a <strong>Diploma in Computer Science</strong> at Universiti Sultan Zainal Abidin (UniSZA), where I built solid fluency across programming, web technologies, databases, and structured problem-solving. Continuing into the <strong>Bachelor of Computer Science (Computer Network Security) with Honours</strong><a href="#ref-14" class="cite">[14]</a> allowed me to combine that systems background with how networks operate, break, and get defended.</p>
-            <p>One consistent trait defines how I work: I tend to notice tiny errors, out-of-place patterns, and misconfigurations faster than most people around me. Rather than rushing past logs or code, I enjoy slowing down, connecting clues, and verifying the root cause—which naturally drew me toward threat investigation, packet inspection, and security operations.</p>
-            <p>Outside the classroom, my experience as <strong>STEM Tech Trainer and Head of Trainer at Roboshop Technologies</strong> taught me how to lead a team, keep workshops running smoothly under live technical issues, and translate complex concepts clearly so others can act on them—habits I plan to carry directly into incident response and SOC reporting.</p>
-          </article>
-
-          <aside class="card" aria-label="Personal and academic metadata">
-            <dl class="meta-list">
-              <div class="meta-row">
-                <dt>Full Name</dt>
-                <dd>Wan Khairul Hakim bin Wan Kaswadi</dd>
-              </div>
-              <div class="meta-row">
-                <dt>Matric Number</dt>
-                <dd class="mono">086240</dd>
-              </div>
-              <div class="meta-row">
-                <dt>Institution</dt>
-                <dd>Universiti Sultan Zainal Abidin (UniSZA)</dd>
-              </div>
-              <div class="meta-row">
-                <dt>Current Stage</dt>
-                <dd>Year 2, Semester 3 (Week 12 · Dec 2026)</dd>
-              </div>
-              <div class="meta-row">
-                <dt>Academic Standing</dt>
-                <dd>CGPA 3.93 / 4.00 · Dean's List Sem 1 &amp; 2</dd>
-              </div>
-              <div class="meta-row">
-                <dt>Previous Qualification</dt>
-                <dd>Diploma in Computer Science (UniSZA)</dd>
-              </div>
-              <div class="meta-row">
-                <dt>Contact &amp; Profile</dt>
-                <dd><a href="mailto:wankhairulhakim00@gmail.com">wankhairulhakim00@gmail.com</a><br><a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer">linkedin.com/in/wankhairulhakim</a></dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-
-        <h3 class="sub-heading">Computing Areas of Interest</h3>
-        <div class="grid-4 reveal">
-          <article class="card card--interactive">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h4>Threat &amp; Log Investigation</h4>
-            <p>Tracing anomalies across network traffic, Windows/Linux logs, and security alerts to identify real attacks hidden inside routine noise.</p>
-          </article>
-
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
-            </div>
-            <h4>Network &amp; Cloud Config</h4>
-            <p>Configuring routers, VLANs, firewalls, virtualized labs, and learning how cloud architectures secure traffic and identity at scale.</p>
-          </article>
-
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-            </div>
-            <h4>Pentesting Basics</h4>
-            <p>Practicing reconnaissance and web testing with Nmap, Burp Suite, and TryHackMe to understand attacker behavior from a defender's view.</p>
-          </article>
-
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h4>Security Automation</h4>
-            <p>Writing scripts in Python and Bash to cut repetitive manual checks, parse raw log files faster, and enrich suspicious indicators automatically.</p>
-          </article>
-        </div>
-
-        <h3 class="sub-heading">Work Style &amp; Core Transferable Strengths</h3>
-        <div class="grid-4 reveal">
-          <article class="card">
-            <h4>Detail-Oriented Detection</h4>
-            <p>I thrive on detail-heavy tasks and quickly spot inconsistencies in configurations, outputs, and patterns that others overlook—essential for alert triage.</p>
-          </article>
-          <article class="card">
-            <h4>Leadership &amp; Communication</h4>
-            <p>As <strong>Head of Trainer at Roboshop Technologies</strong>, I led training delivery, coordinated trainers, and explained technical concepts clearly to varied audiences.</p>
-          </article>
-          <article class="card">
-            <h4>Critical Thinking &amp; Solving</h4>
-            <p>Debugging hardware, code, and lab breakdowns on the spot during live STEM sessions sharpened my calm, step-by-step troubleshooting mindset.</p>
-          </article>
-          <article class="card">
-            <h4>Teamwork &amp; Time Management</h4>
-            <p>Balancing work leadership, technical programmes, and academic life while maintaining a <strong>3.93 CGPA</strong> demonstrates reliability and self-discipline.</p>
-          </article>
-        </div>
-
-        <div class="callout-banner reveal">
-          <div>
-            <h3>Initial Career Aspiration: Security Operations Center (SOC) Analyst</h3>
-            <p>Work on the defensive front line investigating real-time security alerts, analyzing network telemetry, and coordinating incident response—starting with a cybersecurity internship in <strong>October 2027 (Semester 5)</strong>.</p>
-          </div>
-          <a href="#selected-career" class="btn btn-primary">Why SOC Analyst?</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         02 / ACADEMIC JOURNEY & TECHNICAL EXPOSURE
-         ================================================================ -->
-    <section id="education" class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">02 / Academic Journey</p>
-          <h2 class="section-title">Education, Networking Exposure &amp; Leadership</h2>
-          <p class="section-lead">Key milestones building both my theoretical foundation in network security and practical experience guiding real technical sessions.</p>
-        </header>
-
-        <div class="journey-grid reveal">
-          <article class="card journey-card">
-            <div class="journey-meta">
-              <span class="pill pill--accent">Currently Pursuing</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Year 2 · Sem 3</span>
+        <!-- Two Clean Education Cards -->
+        <div class="timeline-grid">
+          <article class="timeline-card reveal">
+            <div class="timeline-top">
+              <span class="pill pill--primary">Currently Pursuing</span>
+              <span class="pill">Year 2 · Semester 3</span>
             </div>
             <h3>Bachelor of Computer Science (Computer Network Security) with Honours</h3>
-            <p class="journey-org">Universiti Sultan Zainal Abidin (UniSZA) <a href="#ref-14" class="cite">[14]</a></p>
-            <p>Focused on computer networking, operating systems, cryptography, firewalls/IDS concepts, web security, and packet-level analysis. Achieved a <strong>3.93 / 4.00 CGPA</strong> with consecutive <strong>Dean's List Awards (Semesters 1 &amp; 2)</strong>.</p>
-            <div class="tag-list">
-              <span class="tag">CGPA 3.93</span>
-              <span class="tag">Dean's List ×2</span>
-              <span class="tag">Network Security</span>
+            <p class="timeline-school">Universiti Sultan Zainal Abidin (UniSZA) <a href="#ref-14" class="cite-link">[14]</a></p>
+            <p class="timeline-desc">Focusing on networking, operating systems, cryptography, firewalls, IDS/IPS, and web security. Dean's List recipient for Semester I and II Sesi 2025/2026.</p>
+            <div class="cgpa-row">
+              <span class="cgpa-badge">CGPA: 3.93 / 4.00</span>
+              <span class="pill pill--mint">Dean's List ×2</span>
             </div>
           </article>
 
-          <article class="card journey-card">
-            <div class="journey-meta">
-              <span class="pill pill--emerald">Completed</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Prior Qualification</span>
+          <article class="timeline-card reveal">
+            <div class="timeline-top">
+              <span class="pill pill--mint">Completed</span>
+              <span class="pill">Previous Qualification</span>
             </div>
             <h3>Diploma in Computer Science</h3>
-            <p class="journey-org">Universiti Sultan Zainal Abidin (UniSZA)</p>
-            <p>Established my core engineering foundation across programming (C++, Java, Python), database design (SQL/MySQL), web technologies (HTML/CSS/JS, PHP), and structured systems analysis before specializing in security.</p>
-            <div class="tag-list">
-              <span class="tag">Programming</span>
-              <span class="tag">Web &amp; SQL</span>
-              <span class="tag">Systems Analysis</span>
-            </div>
-          </article>
-
-          <article class="card journey-card">
-            <div class="journey-meta">
-              <span class="pill pill--indigo">Technical Programme</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Networking</span>
-            </div>
-            <h3>NetworkPro Bootcamp</h3>
-            <p class="journey-org">Professional Networking Skills Programme</p>
-            <p>Structured networking skills programme that reinforced practical routing, switching, IP addressing, and real-world infrastructure exposure—bridging classroom theory and industry network operations.</p>
-            <div class="tag-list">
-              <span class="tag">TCP/IP</span>
-              <span class="tag">Routing &amp; Switching</span>
-              <span class="tag">Hands-on Exposure</span>
-            </div>
-          </article>
-
-          <article class="card journey-card">
-            <div class="journey-meta">
-              <span class="pill pill--amber">Leadership Role</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Work Experience</span>
-            </div>
-            <h3>STEM Tech Trainer &amp; Head of Trainer</h3>
-            <p class="journey-org">Roboshop Technologies</p>
-            <p>Led technical training delivery, coordinated fellow trainers, managed session timelines, and resolved live technical faults in real time. Direct evidence of my communication, leadership, and calm troubleshooting skills.</p>
-            <div class="tag-list">
-              <span class="tag">Team Leadership</span>
-              <span class="tag">Technical Mentoring</span>
-              <span class="tag">Live Troubleshooting</span>
+            <p class="timeline-school">Universiti Sultan Zainal Abidin (UniSZA)</p>
+            <p class="timeline-desc">Built a solid foundation in programming, web technologies, databases, and structured problem solving before specializing in network security.</p>
+            <div class="cgpa-row">
+              <span class="cgpa-badge">CGPA: 3.63 / 4.00</span>
+              <span class="pill">CS Foundation</span>
             </div>
           </article>
         </div>
@@ -399,581 +130,288 @@
     </section>
 
     <!-- ================================================================
-         03 / CAREER EXPLORATION (3 PATHWAYS + COMPARISON MATRIX)
+         01 / PERSONAL PROFILE & INTERESTS
          ================================================================ -->
-    <section id="career-exploration" class="section section--subtle">
+    <section id="about" class="section-alt">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">03 / Career Exploration</p>
-          <h2 class="section-title">Evaluating Three Blue-Team &amp; Network Defense Pathways</h2>
-          <p class="section-lead">To choose realistically rather than guess, I examined three interconnected security careers spanning real-time defense (<strong>Detect</strong>), adversary intelligence (<strong>Anticipate</strong>), and architecture hardening (<strong>Build</strong>).</p>
-        </header>
-
-        <div id="careerTabs" class="tabs reveal">
-          <div class="tablist-scroller" role="tablist" aria-label="Security career pathways">
-            <button type="button" role="tab" id="tab-soc" aria-selected="true" tabindex="0">
-              <span class="tab-num">01</span> SOC Analyst
-            </button>
-            <button type="button" role="tab" id="tab-cti" aria-selected="false" tabindex="-1">
-              <span class="tab-num">02</span> Threat Intelligence Analyst
-            </button>
-            <button type="button" role="tab" id="tab-nse" aria-selected="false" tabindex="-1">
-              <span class="tab-num">03</span> Network Security Engineer
-            </button>
-            <button type="button" role="tab" id="tab-matrix" aria-selected="false" tabindex="-1">
-              <span class="tab-num">⇄</span> Side-by-Side Matrix
-            </button>
-          </div>
-
-          <!-- Panel 1: SOC Analyst -->
-          <div role="tabpanel" aria-labelledby="tab-soc" tabindex="0">
-            <div class="tab-panel-inner">
-              <div class="career-header">
-                <div>
-                  <h3>SOC Analyst (Security Operations Center Analyst)</h3>
-                  <p>Frontline cyber defender focused on continuous monitoring, alert triage, log correlation, and rapid incident containment.<a href="#ref-1" class="cite">[1]</a><a href="#ref-11" class="cite">[11]</a></p>
-                </div>
-                <span class="pill pill--emerald">Selected Pathway</span>
-              </div>
-
-              <div class="career-grid">
-                <div class="career-block">
-                  <h4>Main Responsibilities</h4>
-                  <ul>
-                    <li>Monitor 24/7 SIEM, IDS/IPS, EDR, and firewall alerts to spot genuine intrusions versus false positives.<a href="#ref-11" class="cite">[11]</a></li>
-                    <li>Perform Tier-1 triage, packet inspection, and log correlation across network, endpoint, and cloud telemetry.</li>
-                    <li>Follow incident response playbooks to contain compromised hosts, block malicious IPs/domains, and escalate confirmed threats.<a href="#ref-7" class="cite">[7]</a></li>
-                    <li>Document alert timelines, Indicators of Compromise (IoCs), and clear escalation notes for Tier-2 responders and stakeholders.</li>
-                  </ul>
-                </div>
-
-                <div class="career-block">
-                  <h4>Technical Skills</h4>
-                  <div class="tag-list">
-                    <span class="tag">TCP/IP &amp; Packet Analysis</span>
-                    <span class="tag">SIEM (Splunk / Sentinel / Wazuh)</span>
-                    <span class="tag">Wireshark &amp; Log Correlation</span>
-                    <span class="tag">Windows Event Logs &amp; Linux CLI</span>
-                    <span class="tag">MITRE ATT&amp;CK Mapping</span>
-                    <span class="tag">EDR / IDS / Firewall Triage</span>
-                    <span class="tag">Python / Bash Scripting</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Personal &amp; Professional Skills</h4>
-                  <div class="tag-list">
-                    <span class="tag">Sharp Attention to Detail</span>
-                    <span class="tag">Analytical &amp; Pattern Thinking</span>
-                    <span class="tag">Calm Under Alert Pressure</span>
-                    <span class="tag">Concise Incident Reporting</span>
-                    <span class="tag">Shift-Team Collaboration</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Relevant Qualifications &amp; Certifications</h4>
-                  <ul>
-                    <li><strong>Degree:</strong> BSc / BCS in Computer Network Security, Cybersecurity, or Computer Science.</li>
-                    <li><strong>Target Certs:</strong> CompTIA Security+ (SY0-701)<a href="#ref-4" class="cite">[4]</a>, CompTIA CySA+<a href="#ref-4" class="cite">[4]</a>, Cisco CyberOps Associate<a href="#ref-5" class="cite">[5]</a>, or Blue Team Level 1 (BTL1).</li>
-                  </ul>
-                </div>
-
-                <div class="career-block">
-                  <h4>Possible Industries (Malaysia &amp; Global)</h4>
-                  <div class="tag-list">
-                    <span class="tag">Managed Security Service Providers (MSSPs)</span>
-                    <span class="tag">Banking &amp; Financial Services</span>
-                    <span class="tag">Telecommunications</span>
-                    <span class="tag">Government / NCII &amp; NACSA</span>
-                    <span class="tag">Enterprise Cloud &amp; Tech</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Career Progression Ladder</h4>
-                  <div class="progression-ladder">
-                    <span class="ladder-step ladder-step--active">Tier 1 SOC Analyst</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Tier 2 Incident Responder</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Tier 3 Threat Hunter</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">SOC Lead / Manager</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 2: Threat Intelligence Analyst -->
-          <div role="tabpanel" aria-labelledby="tab-cti" hidden="until-found">
-            <div class="tab-panel-inner">
-              <div class="career-header">
-                <div>
-                  <h3>Cyber Threat Intelligence (CTI) Analyst</h3>
-                  <p>Research-driven defender tracking threat actors, Tactics, Techniques &amp; Procedures (TTPs), and external exposure to keep organizations proactive.<a href="#ref-1" class="cite">[1]</a><a href="#ref-3" class="cite">[3]</a></p>
-                </div>
-                <span class="pill pill--indigo">Comparison 01</span>
-              </div>
-
-              <div class="career-grid">
-                <div class="career-block">
-                  <h4>Main Responsibilities</h4>
-                  <ul>
-                    <li>Collect and verify OSINT, threat feeds, malware reports, and dark-web chatter relevant to the organization's sector.</li>
-                    <li>Map adversary behavior to the <strong>MITRE ATT&amp;CK</strong> matrix and diamond model to anticipate attack paths.<a href="#ref-3" class="cite">[3]</a></li>
-                    <li>Produce actionable IoCs (hashes, domains, C2 IPs) to feed SOC SIEM correlation rules and firewall blocklists.</li>
-                    <li>Write tactical advisories for defenders and strategic risk briefings for senior leadership.</li>
-                  </ul>
-                </div>
-
-                <div class="career-block">
-                  <h4>Technical Skills</h4>
-                  <div class="tag-list">
-                    <span class="tag">OSINT &amp; Threat Feed Platforms (MISP)</span>
-                    <span class="tag">MITRE ATT&amp;CK &amp; Cyber Kill Chain</span>
-                    <span class="tag">Malware Analysis Basics</span>
-                    <span class="tag">DNS / WHOIS / Passive Telemetry</span>
-                    <span class="tag">STIX / TAXII Data Sharing</span>
-                    <span class="tag">Python Data Parsing</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Personal &amp; Professional Skills</h4>
-                  <div class="tag-list">
-                    <span class="tag">Deep Research Discipline</span>
-                    <span class="tag">Hypothesis-Driven Reasoning</span>
-                    <span class="tag">Executive Technical Writing</span>
-                    <span class="tag">Source Skepticism &amp; Bias Checking</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Relevant Qualifications &amp; Certifications</h4>
-                  <ul>
-                    <li><strong>Degree:</strong> Cybersecurity, Computer Science, or Digital Forensics &amp; Security.</li>
-                    <li><strong>Target Certs:</strong> CompTIA Security+<a href="#ref-4" class="cite">[4]</a>, EC-Council CTIA, GIAC GCTI, or arcX CTI Foundation.</li>
-                  </ul>
-                </div>
-
-                <div class="career-block">
-                  <h4>Possible Industries (Malaysia &amp; Global)</h4>
-                  <div class="tag-list">
-                    <span class="tag">National CERTs &amp; CyberSecurity MY</span>
-                    <span class="tag">Global Threat Vendors</span>
-                    <span class="tag">Banking &amp; FinTech</span>
-                    <span class="tag">Defense &amp; Critical Infrastructure</span>
-                    <span class="tag">Security Consulting</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Career Progression Ladder</h4>
-                  <div class="progression-ladder">
-                    <span class="ladder-step">Junior CTI Analyst</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Threat Intelligence Analyst</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Senior Threat Researcher</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Head of Threat Intelligence</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 3: Network Security Engineer -->
-          <div role="tabpanel" aria-labelledby="tab-nse" hidden="until-found">
-            <div class="tab-panel-inner">
-              <div class="career-header">
-                <div>
-                  <h3>Network Security Engineer</h3>
-                  <p>Infrastructure defender responsible for architecting, deploying, and hardening enterprise networks against unauthorized access.<a href="#ref-1" class="cite">[1]</a><a href="#ref-5" class="cite">[5]</a></p>
-                </div>
-                <span class="pill pill--accent">Comparison 02</span>
-              </div>
-
-              <div class="career-grid">
-                <div class="career-block">
-                  <h4>Main Responsibilities</h4>
-                  <ul>
-                    <li>Design, configure, and maintain Next-Gen Firewalls (NGFW), VPN gateways, IDS/IPS sensors, and network access controls.</li>
-                    <li>Implement VLAN segmentation, Zero Trust network policies, and secure routing/switching topologies.<a href="#ref-10" class="cite">[10]</a></li>
-                    <li>Perform firmware hardening, firewall rule audits, and vulnerability remediation across hybrid networks.</li>
-                    <li>Partner with SOC teams during active incidents to push emergency ACL updates and isolate compromised segments.</li>
-                  </ul>
-                </div>
-
-                <div class="career-block">
-                  <h4>Technical Skills</h4>
-                  <div class="tag-list">
-                    <span class="tag">Routing &amp; Switching (OSPF/BGP/VLAN)</span>
-                    <span class="tag">NGFW (FortiGate / Palo Alto)</span>
-                    <span class="tag">VPN / IPsec / TLS Architecture</span>
-                    <span class="tag">IDS / IPS Tuning</span>
-                    <span class="tag">Cloud VPC &amp; Security Groups</span>
-                    <span class="tag">Ansible / Python Automation</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Personal &amp; Professional Skills</h4>
-                  <div class="tag-list">
-                    <span class="tag">Systems-Level Design Thinking</span>
-                    <span class="tag">Change-Management Discipline</span>
-                    <span class="tag">Methodical Troubleshooting</span>
-                    <span class="tag">Cross-Team Architecture Alignment</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Relevant Qualifications &amp; Certifications</h4>
-                  <ul>
-                    <li><strong>Degree:</strong> Computer Network Security, Network Engineering, or Telecommunications.</li>
-                    <li><strong>Target Certs:</strong> Cisco CCNA<a href="#ref-5" class="cite">[5]</a>, CCNP Security<a href="#ref-5" class="cite">[5]</a>, Fortinet FCP, Palo Alto PCNSA, or CompTIA Security+<a href="#ref-4" class="cite">[4]</a>.</li>
-                  </ul>
-                </div>
-
-                <div class="career-block">
-                  <h4>Possible Industries (Malaysia &amp; Global)</h4>
-                  <div class="tag-list">
-                    <span class="tag">Telecommunications &amp; ISPs</span>
-                    <span class="tag">Data Centers &amp; Cloud Providers</span>
-                    <span class="tag">Enterprise &amp; Manufacturing</span>
-                    <span class="tag">Banking &amp; Healthcare</span>
-                    <span class="tag">Systems Integrators</span>
-                  </div>
-                </div>
-
-                <div class="career-block">
-                  <h4>Career Progression Ladder</h4>
-                  <div class="progression-ladder">
-                    <span class="ladder-step">Junior Network Engineer</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Network Security Engineer</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Senior Security Architect</span>
-                    <span class="ladder-arrow" aria-hidden="true">→</span>
-                    <span class="ladder-step">Principal Infrastructure Architect</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 4: Side-by-Side Comparison Matrix -->
-          <div role="tabpanel" aria-labelledby="tab-matrix" hidden="until-found">
-            <div class="tab-panel-inner" style="padding:0;overflow:hidden;">
-              <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper" style="border:none;border-radius:0;">
-                <table class="data-table table-compare">
-                  <caption id="compare-caption">Side-by-Side Comparison of the Three Explored Security Career Pathways</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Dimension</th>
-                      <th scope="col">SOC Analyst ★</th>
-                      <th scope="col">Threat Intelligence Analyst</th>
-                      <th scope="col">Network Security Engineer</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Core Mission</th>
-                      <td><strong>Detect &amp; Respond:</strong> Real-time monitoring, alert triage, and incident containment.</td>
-                      <td><strong>Track &amp; Anticipate:</strong> Adversary profiling, OSINT, and strategic threat briefings.</td>
-                      <td><strong>Build &amp; Harden:</strong> Designing firewalls, segmentation, VPNs, and Zero Trust controls.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Primary Work Rhythm</th>
-                      <td>Fast-paced alert queues, live log correlation, structured escalation, shift handovers.</td>
-                      <td>Research-heavy reading, hypothesis testing, report writing, indicator sharing.</td>
-                      <td>Project-based deployments, change windows, architecture reviews, rule tuning.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Entry-Level Accessibility</th>
-                      <td><strong>High</strong> — widely offered for fresh grads and interns (MSSPs, banks, telcos).</td>
-                      <td><strong>Moderate</strong> — often recruits after 1–2 years in SOC or strong OSINT/research portfolio.</td>
-                      <td><strong>Moderate</strong> — often begins as junior network admin before specializing in security.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Key Certifications</th>
-                      <td>Security+, CySA+, CyberOps Associate, BTL1.<a href="#ref-4" class="cite">[4]</a><a href="#ref-5" class="cite">[5]</a></td>
-                      <td>Security+, CTIA, GIAC GCTI, arcX CTI.</td>
-                      <td>Cisco CCNA, CCNP Security, Fortinet FCP, PCNSA.<a href="#ref-5" class="cite">[5]</a></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fit With My Profile</th>
-                      <td><strong>Strongest fit:</strong> Directly rewards my fast anomaly spotting &amp; UniSZA coursework.</td>
-                      <td>Good long-term pivot after mastering hands-on SOC detection workflows.</td>
-                      <td>Strong overlap via NetworkPro Bootcamp; strong secondary option to know well.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>01. Personal Profile &amp; Interests</h2>
+          <p class="section-sub">Academic background · Computing interests · Transferable strengths · Career direction</p>
         </div>
 
-        <div class="disclaimer-note reveal">
-          <strong>Exploration Outcome:</strong> Comparing all three pathways showed why <strong>SOC Analyst</strong> is the strongest launchpad right out of university—it directly leverages my eye for detail, offers realistic entry-level and internship openings in Malaysia, and creates a natural bridge if I later branch into Threat Intelligence (Tier 3) or Network Security Architecture.
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3>About Me &amp; Direction</h3>
+            <p>My path began with a Diploma in Computer Science (CGPA 3.63) and grew into my current Computer Network Security degree (CGPA 3.93), both at UniSZA. I enjoy detail-heavy tasks where accuracy matters, whether reviewing network traffic, digging through logs, or spotting a mistake in code.</p>
+
+            <span class="sub-label">Computing Areas of Interest</span>
+            <div class="tag-list">
+              <span class="tag">Threat &amp; Log Investigation</span>
+              <span class="tag">Network &amp; Cloud Config</span>
+              <span class="tag">Penetration Testing Basics</span>
+              <span class="tag">Security Automation</span>
+            </div>
+
+            <span class="sub-label">Initial Career Aspiration</span>
+            <p>Start as a <strong>Security Operations Center (SOC) Analyst</strong>, applying classroom network security fundamentals to detect, investigate, and respond to real threats.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="underline-primary">Profile &amp; Strengths</h3>
+            <dl class="info-list">
+              <div class="info-row"><dt>Full Name</dt><dd>Wan Khairul Hakim bin Wan Kaswadi</dd></div>
+              <div class="info-row"><dt>Matric Number</dt><dd>086240</dd></div>
+              <div class="info-row"><dt>University</dt><dd>Universiti Sultan Zainal Abidin (UniSZA)</dd></div>
+              <div class="info-row"><dt>Programme</dt><dd>BCS (Computer Network Security) Hons.</dd></div>
+              <div class="info-row"><dt>Experience</dt><dd>Head of Trainer, Roboshop Technologies</dd></div>
+              <div class="info-row"><dt>Email</dt><dd><a href="mailto:wankhairulhakim00@gmail.com">wankhairulhakim00@gmail.com</a></dd></div>
+              <div class="info-row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer">linkedin.com/in/wankhairulhakim</a></dd></div>
+            </dl>
+
+            <span class="sub-label">Personal &amp; Transferable Skills</span>
+            <div class="tag-list">
+              <span class="tag">Detail-Oriented</span>
+              <span class="tag">Critical Thinking</span>
+              <span class="tag">Problem-Solving</span>
+              <span class="tag">Leadership</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Teamwork</span>
+              <span class="tag">Time Management</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         04 / SELECTED CAREER & RELEVANCE TO NETWORK SECURITY
+         02 / CAREER EXPLORATION (3 PATHWAYS)
          ================================================================ -->
-    <section id="selected-career" class="section">
+    <section id="career" class="section-block">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">04 / Selected Career</p>
-          <h2 class="section-title">SOC Analyst &amp; Its Relevance to Network Security</h2>
-          <p class="section-lead">Why this specific role fits my personality, academic background, and long-term goals—and exactly where network security powers daily SOC operations.</p>
-        </header>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>02. Career Exploration</h2>
+          <p class="section-sub">Comparing three security pathways · Detect · Anticipate · Build</p>
+        </div>
 
-        <article class="spotlight-hero reveal">
-          <span class="pill pill--emerald">Chosen Pathway · Primary Focus</span>
-          <h3>Why I Selected SOC Analyst</h3>
-          <p>A Security Operations Center sits at the heart of organizational defense. Every day, defenders sift through thousands of events across networks, endpoints, and cloud services to stop real intrusions before damage escalates.<a href="#ref-11" class="cite">[11]</a> That balance of investigative logic, real network fundamentals, and immediate protective impact is exactly what motivates me.</p>
+        <div class="grid-3">
+          <!-- Pathway 1: SOC Analyst -->
+          <article class="card career-card reveal">
+            <div class="career-top">
+              <span class="career-num">PATHWAY 01</span>
+              <span class="pill pill--sun">Selected</span>
+            </div>
+            <h3>SOC Analyst</h3>
+            <p>Frontline defender monitoring alerts, correlating logs, and responding to incidents inside a Security Operations Center.<a href="#ref-1" class="cite-link">[1]</a><a href="#ref-11" class="cite-link">[11]</a></p>
+            <ul>
+              <li>Triage SIEM, EDR, IDS/IPS, and firewall alerts.</li>
+              <li>Investigate suspicious packets and host logs.</li>
+              <li>Contain threats and escalate clear incident notes.<a href="#ref-7" class="cite-link">[7]</a></li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">SIEM</span>
+              <span class="tag">Wireshark</span>
+              <span class="tag">MITRE ATT&amp;CK</span>
+              <span class="tag">Attention to Detail</span>
+            </div>
+            <p style="font-size:0.86rem;"><strong>Certifications:</strong> CompTIA Security+, CySA+, CyberOps Associate, BTL1.<a href="#ref-4" class="cite-link">[4]</a><a href="#ref-5" class="cite-link">[5]</a></p>
+            <p style="font-size:0.86rem;"><strong>Industries:</strong> MSSPs, banking, telecoms, government/NCII, cloud enterprises.</p>
+            <div class="progression-line">Tier 1 SOC → Tier 2 Responder → Threat Hunter → SOC Lead</div>
+          </article>
 
-          <div class="why-grid">
-            <div class="why-card">
-              <h4>1. Natural Personality Fit</h4>
-              <p>I consistently catch subtle errors, broken patterns, and things that "look slightly off" faster than others. In a SOC, separating one genuine attack signal from hundreds of noisy false positives relies on that exact instinct.</p>
+          <!-- Pathway 2: Threat Intelligence Analyst -->
+          <article class="card career-card reveal">
+            <div class="career-top">
+              <span class="career-num">PATHWAY 02</span>
+              <span class="pill pill--lavender">Explored</span>
             </div>
-            <div class="why-card">
-              <h4>2. Direct Academic Alignment</h4>
-              <p>My UniSZA Computer Network Security degree (3.93 CGPA) plus CS Diploma let me apply TCP/IP, subnetting, packet analysis, OWASP concepts, cryptography, SQL, and scripting directly—not leave theory sitting on paper.<a href="#ref-6" class="cite">[6]</a><a href="#ref-14" class="cite">[14]</a></p>
+            <h3 class="underline-primary">Threat Intelligence Analyst</h3>
+            <p>Research specialist tracking attacker tactics, Indicators of Compromise (IoCs), and emerging cyber threats.<a href="#ref-1" class="cite-link">[1]</a><a href="#ref-3" class="cite-link">[3]</a></p>
+            <ul>
+              <li>Gather OSINT and threat feeds relevant to the sector.</li>
+              <li>Map attacker behavior using MITRE ATT&amp;CK.<a href="#ref-3" class="cite-link">[3]</a></li>
+              <li>Publish briefings and IoCs for SOC defense teams.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">OSINT</span>
+              <span class="tag">MISP</span>
+              <span class="tag">Malware Basics</span>
+              <span class="tag">Report Writing</span>
             </div>
-            <div class="why-card">
-              <h4>3. Composure &amp; Clear Reporting</h4>
-              <p>Leading live workshops as Head of Trainer at Roboshop Technologies trained me to stay organized under pressure and communicate technical issues plainly—critical when handing off incidents to Tier-2 teams or managers.</p>
+            <p style="font-size:0.86rem;"><strong>Certifications:</strong> Security+, EC-Council CTIA, GIAC GCTI, arcX CTI.</p>
+            <p style="font-size:0.86rem;"><strong>Industries:</strong> National CERTs, threat vendors, banking, consulting.</p>
+            <div class="progression-line">Junior CTI → CTI Analyst → Senior Researcher → Head of CTI</div>
+          </article>
+
+          <!-- Pathway 3: Network Security Engineer -->
+          <article class="card career-card reveal">
+            <div class="career-top">
+              <span class="career-num">PATHWAY 03</span>
+              <span class="pill">Explored</span>
+            </div>
+            <h3>Network Security Engineer</h3>
+            <p>Infrastructure defender designing and hardening enterprise firewalls, VPNs, segmentation, and Zero Trust networks.<a href="#ref-1" class="cite-link">[1]</a><a href="#ref-5" class="cite-link">[5]</a></p>
+            <ul>
+              <li>Configure next-gen firewalls, IDS/IPS, and VPNs.</li>
+              <li>Enforce VLAN segmentation and Zero Trust access.<a href="#ref-10" class="cite-link">[10]</a></li>
+              <li>Patch network devices and support incident blocks.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Routing/VLAN</span>
+              <span class="tag">NGFW</span>
+              <span class="tag">IPsec/TLS</span>
+              <span class="tag">Systems Thinking</span>
+            </div>
+            <p style="font-size:0.86rem;"><strong>Certifications:</strong> Cisco CCNA, CCNP Security, Fortinet FCP, PCNSA.<a href="#ref-5" class="cite-link">[5]</a></p>
+            <p style="font-size:0.86rem;"><strong>Industries:</strong> Telecoms, ISPs, data centers, enterprise IT.</p>
+            <div class="progression-line">Junior NetEng → NetSec Engineer → Security Architect</div>
+          </article>
+        </div>
+
+        <div class="career-outcome reveal">
+          <strong>Outcome: SOC Analyst is my chosen career because it directly rewards fast anomaly spotting and builds the strongest hands-on base for future roles in threat intelligence or security architecture.</strong>
+          <a href="#selected-career" class="btn btn-primary btn-sm">Why SOC? ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 / SELECTED CAREER & NETWORK SECURITY RELEVANCE
+         ================================================================ -->
+    <section id="selected-career" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>03. Selected Career: SOC Analyst</h2>
+          <p class="section-sub">Personal motivation · Academic fit · Relevance to computer network security</p>
+        </div>
+
+        <div class="why-banner reveal">
+          <span class="pill pill--sun" style="margin-bottom:0.75rem;">Why I Selected This Career</span>
+          <p>SOC teams protect organizations in real time by separating true intrusions from everyday network noise. That mix of sharp observation, investigation, and clear teamwork suits me best.</p>
+          <div class="why-points">
+            <div class="why-point">
+              <h4>1. Natural Eye for Detail</h4>
+              <p>I spot small mistakes, misconfigurations, and odd patterns quickly, which directly matches alert triage and false-positive filtering.</p>
+            </div>
+            <div class="why-point">
+              <h4>2. Strong Study Alignment</h4>
+              <p>My UniSZA Network Security degree and CS Diploma let me apply TCP/IP, packets, firewalls, OWASP, SQL, and scripting every day.<a href="#ref-6" class="cite-link">[6]</a></p>
+            </div>
+            <div class="why-point">
+              <h4>3. Calm Under Pressure</h4>
+              <p>Leading live workshops at Roboshop Technologies trained me to stay composed, troubleshoot step by step, and communicate clearly.</p>
             </div>
           </div>
-        </article>
+        </div>
 
-        <h3 class="sub-heading">Network Security Relevance &amp; Core Responsibilities</h3>
-        <div class="grid-3 reveal">
-          <article class="card card--interactive">
+        <div class="grid-4">
+          <article class="card reveal">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 6 18 3-9h4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-9 6 18 3-9h4"/></svg>
             </div>
-            <h4>Packet &amp; Traffic Analysis</h4>
-            <p>Inspecting Wireshark captures and NetFlow metadata to uncover C2 beaconing, port scanning, DNS tunneling, cleartext credentials, and abnormal outbound spikes.</p>
+            <h3>Packet Inspection</h3>
+            <p>Reading Wireshark captures and traffic flows to catch port scans, C2 beaconing, and DNS anomalies.</p>
           </article>
 
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <article class="card reveal">
+            <div class="card-icon card-icon--primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
             </div>
-            <h4>SIEM Log Correlation</h4>
-            <p>Correlating firewall denies, IDS/IPS signatures, proxy requests, DNS queries, and Windows/Linux authentication logs to reconstruct an attacker's timeline accurately.</p>
+            <h3 class="underline-primary">Log Correlation</h3>
+            <p>Linking firewall denies, IDS/IPS alerts, DNS queries, and OS login events inside SIEM platforms.</p>
           </article>
 
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+          <article class="card reveal">
+            <div class="card-icon card-icon--mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
-            <h4>Intrusion Detection &amp; Containment</h4>
-            <p>Validating IDS alerts against real network context, initiating host isolation via EDR, and coordinating IP/domain blocks or temporary firewall ACL updates.</p>
+            <h3>Incident Response</h3>
+            <p>Following NIST SP 800-61 steps to isolate compromised hosts, block malicious IPs, and document timelines.<a href="#ref-7" class="cite-link">[7]</a></p>
           </article>
 
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-            </div>
-            <h4>Attack Surface &amp; Web Security</h4>
-            <p>Recognizing OWASP Top 10 exploits<a href="#ref-6" class="cite">[6]</a>—SQL injection, XSS, broken access control, or SSRF—inside HTTP/WAF logs so web-facing intrusions are flagged quickly.</p>
-          </article>
-
-          <article class="card card--interactive">
+          <article class="card reveal">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
-            <h4>Incident Response Lifecycle</h4>
-            <p>Executing structured NIST SP 800-61 phases—preparation, detection &amp; analysis, containment, eradication, recovery, and post-incident lessons learned.<a href="#ref-7" class="cite">[7]</a></p>
-          </article>
-
-          <article class="card card--interactive">
-            <div class="card-icon card-icon--emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg>
-            </div>
-            <h4>Security Automation Support</h4>
-            <p>Using Python and Bash scripts to automate routine IoC lookups, parse messy logs, and support SOAR playbooks—shrinking alert fatigue and response time.</p>
+            <h3 class="underline-primary">Web &amp; Automation</h3>
+            <p>Spotting OWASP Top 10 attacks in HTTP logs and writing Python or Bash scripts to speed up checks.<a href="#ref-6" class="cite-link">[6]</a></p>
           </article>
         </div>
-
-        <!-- Interactive Mini SOC Alert Triage Sandbox -->
-        <h3 class="sub-heading">Interactive SOC Triage Demo — How I Investigate Alerts</h3>
-        <div class="triage-shell reveal" id="socTriageDemo" aria-label="Interactive SOC alert triage simulator">
-          <div class="triage-topbar">
-            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="mono">SOC-SIMULATOR · LIVE TRIAGE QUEUE (3 SAMPLE ALERTS)</span>
-            <span class="pill pill--emerald">INTERACTIVE</span>
-          </div>
-
-          <div class="triage-grid">
-            <div class="triage-queue" role="group" aria-label="Select sample security alert">
-              <button type="button" class="triage-item" data-alert-id="alert-1042" aria-pressed="true">
-                <div class="triage-item-top">
-                  <span class="mono triage-id">ALERT-1042</span>
-                  <span class="pill pill--rose">HIGH</span>
-                </div>
-                <strong>Outbound Beaconing &amp; High-Entropy DNS</strong>
-                <span class="triage-item-sub">10.14.2.38 → 185.220.xx.xx · Every 60s</span>
-              </button>
-
-              <button type="button" class="triage-item" data-alert-id="alert-1048" aria-pressed="false">
-                <div class="triage-item-top">
-                  <span class="mono triage-id">ALERT-1048</span>
-                  <span class="pill pill--amber">MEDIUM</span>
-                </div>
-                <strong>Internal SSH Brute-Force Attempt</strong>
-                <span class="triage-item-sub">10.14.8.19 → 10.14.1.10 · 47 failed logins</span>
-              </button>
-
-              <button type="button" class="triage-item" data-alert-id="alert-1053" aria-pressed="false">
-                <div class="triage-item-top">
-                  <span class="mono triage-id">ALERT-1053</span>
-                  <span class="pill pill--accent">LOW</span>
-                </div>
-                <strong>Large Outbound TLS Backup Spike</strong>
-                <span class="triage-item-sub">10.14.0.5 → backup.cloud.internal · 4.2 GB</span>
-              </button>
-            </div>
-
-            <div class="triage-inspector">
-              <div class="triage-inspector-head">
-                <div>
-                  <span id="triageMitre" class="pill pill--indigo">MITRE ATT&amp;CK · T1071.004</span>
-                  <h4 id="triageTitle">Outbound Beaconing &amp; High-Entropy DNS</h4>
-                </div>
-                <button type="button" id="runTriageBtn" class="btn btn-primary triage-run-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  <span>Run Analyst Triage</span>
-                </button>
-              </div>
-
-              <dl class="triage-meta">
-                <div><dt>Source</dt><dd id="triageSrc" class="mono">10.14.2.38 (WK-FIN-09)</dd></div>
-                <div><dt>Destination</dt><dd id="triageDst" class="mono">185.220.101.xx:443 / DNS</dd></div>
-                <div><dt>Telemetry Source</dt><dd id="triageRule">Firewall + DNS Proxy Log</dd></div>
-              </dl>
-
-              <pre class="triage-log" id="triageLog" tabindex="0"></pre>
-
-              <div class="triage-verdict" id="triageVerdict" hidden aria-live="polite">
-                <div class="triage-verdict-head">
-                  <span id="triageBadge" class="pill pill--rose">True Positive — Escalate &amp; Isolate</span>
-                  <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">ANALYST DECISION</span>
-                </div>
-                <p id="triageSummary"></p>
-                <ol id="triageSteps" class="triage-steps"></ol>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="disclaimer-note"><strong>Demo Note:</strong> Simulated educational telemetry illustrating my structured triage workflow (Inspect → Correlate → Map ATT&amp;CK → Decide &amp; Document). Not live production data.</p>
       </div>
     </section>
 
     <!-- ================================================================
-         05 / FUTURE PROSPECTS & EMERGING DEVELOPMENTS
+         04 / FUTURE PROSPECTS & EMERGING DEVELOPMENTS
          ================================================================ -->
-    <section id="future-prospects" class="section section--subtle">
+    <section id="future" class="section-block">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">05 / Future Prospects</p>
-          <h2 class="section-title">Emerging Developments Reshaping the SOC Analyst Role</h2>
-          <p class="section-lead">Demand for skilled defenders continues to climb, yet the daily toolkit is evolving rapidly. Below are three major trends transforming how SOC teams operate and what skills I must build next.</p>
-        </header>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>04. Future Prospects &amp; Trends</h2>
+          <p class="section-sub">How emerging technologies and regulations will shape future SOC skills</p>
+        </div>
 
-        <div class="outlook-strip reveal">
-          <div class="card">
-            <span class="pill pill--emerald">Sustained Demand</span>
-            <h3 style="margin-block:0.65rem 0.35rem;font-size:1.1rem;">Global Security Growth</h3>
-            <p style="font-size:0.9rem;">U.S. BLS projects strong long-term demand for Information Security Analysts—far faster than the average occupation—driven by escalating cyber threats.<a href="#ref-2" class="cite">[2]</a></p>
+        <div class="outlook-row reveal">
+          <div class="outlook-pill">
+            <strong>Global Growth <a href="#ref-2" class="cite-link">[2]</a></strong>
+            Strong ongoing demand for security analysts as cyber threats expand.
           </div>
-          <div class="card">
-            <span class="pill pill--accent">Operational Shift</span>
-            <h3 style="margin-block:0.65rem 0.35rem;font-size:1.1rem;">Smarter, Leaner SOCs</h3>
-            <p style="font-size:0.9rem;">SANS SOC surveys highlight persistent alert overload and staffing gaps, pushing organizations toward automation, XDR, and higher-judgment analysts.<a href="#ref-11" class="cite">[11]</a></p>
+          <div class="outlook-pill">
+            <strong>Modern SOC Shift <a href="#ref-11" class="cite-link">[11]</a></strong>
+            Heavy alert volume pushes teams toward smarter automation and XDR.
           </div>
-          <div class="card">
-            <span class="pill pill--amber">Malaysia Context</span>
-            <h3 style="margin-block:0.65rem 0.35rem;font-size:1.1rem;">Act 854 &amp; NCII Mandate</h3>
-            <p style="font-size:0.9rem;">Malaysia's <strong>Cyber Security Act 2024 (Act 854)</strong> formalizes incident reporting and monitoring obligations across Critical Information Infrastructure.<a href="#ref-13" class="cite">[13]</a></p>
+          <div class="outlook-pill">
+            <strong>Malaysia Act 854 <a href="#ref-13" class="cite-link">[13]</a></strong>
+            Stricter incident reporting duties across critical infrastructure (NCII).
           </div>
         </div>
 
-        <div class="grid-3 reveal">
-          <article class="card trend-card">
-            <div class="trend-top">
-              <span class="trend-num">TREND 01</span>
-              <span class="pill pill--accent">AI &amp; SOAR</span>
+        <div class="grid-3">
+          <article class="card trend-card reveal">
+            <span class="pill pill--primary" style="align-self:flex-start;">Trend 01 · AI &amp; SOAR</span>
+            <h3>AI &amp; Automated Alert Triage <a href="#ref-8" class="cite-link">[8]</a></h3>
+            <div>
+              <p class="trend-label">(a) How It Changes the Role</p>
+              <p>AI tools and SOAR playbooks will handle repetitive Tier 1 lookups, letting analysts focus on verifying findings and catching complex or AI-crafted attacks.</p>
             </div>
-            <h3>AI, SOAR &amp; Autonomous Alert Triage <a href="#ref-8" class="cite">[8]</a></h3>
-            <div class="trend-split">
-              <div>
-                <p class="trend-split-label">(a) How It Changes the Role</p>
-                <p>AI copilots and SOAR playbooks will increasingly handle repetitive Tier-1 enrichment (IP reputation, sandbox checks, summarization). Entry analysts will spend less time copy-pasting indicators and more time validating AI conclusions, catching subtle multi-stage logic flaws, and defending against AI-crafted phishing and polymorphic attacks.</p>
-              </div>
-              <div>
-                <p class="trend-split-label">(b) New Knowledge &amp; Skills Needed</p>
-                <div class="tag-list">
-                  <span class="tag">Python SOAR Scripting</span>
-                  <span class="tag">AI Triage Auditing</span>
-                  <span class="tag">Adversarial AI Literacy</span>
-                  <span class="tag">NIST AI RMF Basics</span>
-                </div>
+            <div>
+              <p class="trend-label">(b) New Skills Needed</p>
+              <div class="tag-list">
+                <span class="tag">Python SOAR</span>
+                <span class="tag">AI Triage Review</span>
+                <span class="tag">Adversarial AI</span>
               </div>
             </div>
           </article>
 
-          <article class="card trend-card">
-            <div class="trend-top">
-              <span class="trend-num">TREND 02</span>
-              <span class="pill pill--emerald">Cloud &amp; XDR</span>
+          <article class="card trend-card reveal">
+            <span class="pill pill--mint" style="align-self:flex-start;">Trend 02 · Cloud &amp; XDR</span>
+            <h3 class="underline-primary">Cloud-Native Telemetry <a href="#ref-9" class="cite-link">[9]</a></h3>
+            <div>
+              <p class="trend-label">(a) How It Changes the Role</p>
+              <p>Companies now run across hybrid cloud and SaaS apps, so SOC analysts must inspect cloud audit logs and APIs alongside traditional network traffic.</p>
             </div>
-            <h3>Cloud-Native &amp; Hybrid Security Telemetry <a href="#ref-9" class="cite">[9]</a></h3>
-            <div class="trend-split">
-              <div>
-                <p class="trend-split-label">(a) How It Changes the Role</p>
-                <p>Enterprise infrastructure no longer lives inside a single office firewall. Modern SOC analysts must correlate hybrid signals across AWS/Azure/GCP audit logs, SaaS apps, APIs, containers, and on-premise networks inside cloud-native SIEM/XDR platforms—making pure on-prem packet inspection insufficient alone.</p>
-              </div>
-              <div>
-                <p class="trend-split-label">(b) New Knowledge &amp; Skills Needed</p>
-                <div class="tag-list">
-                  <span class="tag">KQL / Microsoft Sentinel</span>
-                  <span class="tag">AWS CloudTrail &amp; IAM Logs</span>
-                  <span class="tag">Container &amp; API Telemetry</span>
-                  <span class="tag">Cross-Domain XDR</span>
-                </div>
+            <div>
+              <p class="trend-label">(b) New Skills Needed</p>
+              <div class="tag-list">
+                <span class="tag">KQL / Sentinel</span>
+                <span class="tag">CloudTrail / IAM</span>
+                <span class="tag">XDR Correlation</span>
               </div>
             </div>
           </article>
 
-          <article class="card trend-card">
-            <div class="trend-top">
-              <span class="trend-num">TREND 03</span>
-              <span class="pill pill--amber">Zero Trust &amp; Law</span>
+          <article class="card trend-card reveal">
+            <span class="pill pill--sun" style="align-self:flex-start;">Trend 03 · Zero Trust</span>
+            <h3>Zero Trust &amp; Compliance <a href="#ref-10" class="cite-link">[10]</a><a href="#ref-13" class="cite-link">[13]</a></h3>
+            <div>
+              <p class="trend-label">(a) How It Changes the Role</p>
+              <p>Because attackers often abuse stolen credentials, analysts must watch identity behavior continuously and meet statutory reporting rules like Malaysia's Act 854.</p>
             </div>
-            <h3>Zero Trust, Identity Threats &amp; Act 854 <a href="#ref-10" class="cite">[10]</a><a href="#ref-13" class="cite">[13]</a></h3>
-            <div class="trend-split">
-              <div>
-                <p class="trend-split-label">(a) How It Changes the Role</p>
-                <p>Attackers increasingly log in with stolen tokens instead of breaking through open ports. Under Zero Trust architectures, SOC teams continuously verify identity behavior and lateral movement. In Malaysia, Act 854 / NACSA requirements also heighten pressure for accurate evidence trails and timely statutory incident reporting.</p>
-              </div>
-              <div>
-                <p class="trend-split-label">(b) New Knowledge &amp; Skills Needed</p>
-                <div class="tag-list">
-                  <span class="tag">Identity Threat Detection (ITDR)</span>
-                  <span class="tag">Zero Trust Telemetry</span>
-                  <span class="tag">Compliance Reporting</span>
-                  <span class="tag">Act 854 Incident Timelines</span>
-                </div>
+            <div>
+              <p class="trend-label">(b) New Skills Needed</p>
+              <div class="tag-list">
+                <span class="tag">Identity Monitoring</span>
+                <span class="tag">Zero Trust Logs</span>
+                <span class="tag">Act 854 Reporting</span>
               </div>
             </div>
           </article>
@@ -982,232 +420,55 @@
     </section>
 
     <!-- ================================================================
-         06 / TRANSFERABLE SKILLS & COMPETENCY GAPS
+         05 / TRANSFERABLE SKILLS & COMPETENCY GAPS
          ================================================================ -->
-    <section id="skills-gaps" class="section">
+    <section id="skills" class="section-alt">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">06 / Skills &amp; Gaps</p>
-          <h2 class="section-title">Transferable Skills &amp; Honest Competency Gaps</h2>
-          <p class="section-lead">An honest self-assessment comparing what I already bring today against real SOC Analyst job requirements—so my development plan targets the gaps that actually matter.</p>
-        </header>
-
-        <!-- Interactive 6-Axis SVG Competency Radar Chart -->
-        <div class="radar-panel reveal">
-          <div class="radar-svg-wrap">
-            <svg id="competencyRadar" class="radar-svg" viewBox="0 0 480 370" role="img" aria-labelledby="radarTitle radarDesc">
-              <title id="radarTitle">6-Axis SOC Competency Radar Chart</title>
-              <desc id="radarDesc">Comparison of current capability in December 2026 versus Tier-1 SOC Analyst target benchmark across Networking, Cyber and Web Security, OS and CLI, Scripting, Cloud and Git, and SIEM and IR.</desc>
-
-              <!-- Concentric grid rings -->
-              <polygon class="radar-grid" points="240.0,73.0 337.0,129.0 337.0,241.0 240.0,297.0 143.0,241.0 143.0,129.0"/>
-              <polygon class="radar-grid" points="240.0,101.0 312.7,143.0 312.7,227.0 240.0,269.0 167.3,227.0 167.3,143.0"/>
-              <polygon class="radar-grid" points="240.0,129.0 288.5,157.0 288.5,213.0 240.0,241.0 191.5,213.0 191.5,157.0"/>
-              <polygon class="radar-grid" points="240.0,157.0 264.2,171.0 264.2,199.0 240.0,213.0 215.8,199.0 215.8,171.0"/>
-
-              <!-- Radial spokes -->
-              <line class="radar-spoke" x1="240" y1="185" x2="240.0" y2="73.0"/>
-              <line class="radar-spoke" x1="240" y1="185" x2="337.0" y2="129.0"/>
-              <line class="radar-spoke" x1="240" y1="185" x2="337.0" y2="241.0"/>
-              <line class="radar-spoke" x1="240" y1="185" x2="240.0" y2="297.0"/>
-              <line class="radar-spoke" x1="240" y1="185" x2="143.0" y2="241.0"/>
-              <line class="radar-spoke" x1="240" y1="185" x2="143.0" y2="129.0"/>
-
-              <!-- Tier-1 SOC Target Benchmark (dashed emerald) -->
-              <polygon class="radar-poly-target" points="240.0,86.4 322.4,137.4 322.4,232.6 240.0,272.4 170.2,225.3 152.7,134.6"/>
-
-              <!-- Current Capability Dec 2026 (cyan fill + stroke) -->
-              <polygon class="radar-poly-current" points="240.0,84.2 327.3,134.6 300.1,219.7 240.0,254.4 210.9,201.8 218.7,172.7"/>
-
-              <!-- Axis Labels -->
-              <text class="radar-label" x="240.0" y="49.0" text-anchor="middle">Networking</text>
-              <text class="radar-label" x="351.0" y="122.0" text-anchor="start">Cyber &amp; Web</text>
-              <text class="radar-label" x="351.0" y="251.0" text-anchor="start">OS &amp; CLI</text>
-              <text class="radar-label" x="240.0" y="325.0" text-anchor="middle">Scripting</text>
-              <text class="radar-label" x="129.0" y="251.0" text-anchor="end">Cloud &amp; Git</text>
-              <text class="radar-label" x="129.0" y="122.0" text-anchor="end">SIEM &amp; IR</text>
-
-              <!-- Interactive Axis Vertices -->
-              <g class="radar-dots">
-                <circle class="radar-dot is-selected" data-radar-axis="networking" cx="240.0" cy="84.2" r="7" tabindex="0" role="button" aria-label="Networking: 90% current vs 88% target"/>
-                <circle class="radar-dot" data-radar-axis="cyber" cx="327.3" cy="134.6" r="7" tabindex="0" role="button" aria-label="Cyber &amp; Web Security: 90% current vs 85% target"/>
-                <circle class="radar-dot" data-radar-axis="os" cx="300.1" cy="219.7" r="7" tabindex="0" role="button" aria-label="OS &amp; CLI: 62% current vs 85% target"/>
-                <circle class="radar-dot" data-radar-axis="scripting" cx="240.0" cy="254.4" r="7" tabindex="0" role="button" aria-label="Scripting: 62% current vs 78% target"/>
-                <circle class="radar-dot" data-radar-axis="cloud" cx="210.9" cy="201.8" r="7" tabindex="0" role="button" aria-label="Cloud &amp; Git: 30% current vs 72% target"/>
-                <circle class="radar-dot" data-radar-axis="siem" cx="218.7" cy="172.7" r="7" tabindex="0" role="button" aria-label="SIEM &amp; IR: 22% current vs 90% target"/>
-              </g>
-            </svg>
-          </div>
-
-          <div class="radar-side">
-            <div class="radar-legend">
-              <span class="legend-item"><i class="legend-swatch legend-swatch--current"></i> Current Capability (Dec 2026)</span>
-              <span class="legend-item"><i class="legend-swatch legend-swatch--target"></i> Tier-1 SOC Target Benchmark</span>
-            </div>
-
-            <div class="radar-axis-pills" role="group" aria-label="Inspect radar axis details">
-              <button type="button" class="filter-pill" data-radar-btn="networking" aria-pressed="true">Networking</button>
-              <button type="button" class="filter-pill" data-radar-btn="cyber" aria-pressed="false">Cyber &amp; Web</button>
-              <button type="button" class="filter-pill" data-radar-btn="os" aria-pressed="false">OS &amp; CLI</button>
-              <button type="button" class="filter-pill" data-radar-btn="scripting" aria-pressed="false">Scripting</button>
-              <button type="button" class="filter-pill" data-radar-btn="cloud" aria-pressed="false">Cloud &amp; Git</button>
-              <button type="button" class="filter-pill" data-radar-btn="siem" aria-pressed="false">SIEM &amp; IR</button>
-            </div>
-
-            <div class="radar-readout" id="radarReadout" aria-live="polite">
-              <div class="radar-readout-top">
-                <h3 id="radarFocusTitle">Computer Networking Fundamentals</h3>
-                <span id="radarFocusBadge" class="pill pill--emerald">Strength</span>
-              </div>
-              <div class="radar-stats">
-                <div>
-                  <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">CURRENT</span>
-                  <strong id="radarFocusCur" class="mono" style="color:var(--accent);">90%</strong>
-                </div>
-                <div>
-                  <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">SOC TARGET</span>
-                  <strong id="radarFocusTgt" class="mono" style="color:var(--emerald);">88%</strong>
-                </div>
-              </div>
-              <p id="radarFocusNote">Backed by UniSZA core coursework and the NetworkPro Bootcamp (Oct 2026). Next focus: maintaining sharpness on live traffic captures and VLAN attack detection.</p>
-            </div>
-          </div>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>05. Skills &amp; Competency Gaps</h2>
+          <p class="section-sub">Honest self-assessment against entry-level SOC Analyst requirements</p>
         </div>
 
-        <div class="skills-groups reveal">
-          <!-- Strong -->
-          <div class="card">
-            <div class="skill-group-head">
-              <h3>Strong Foundations</h3>
-              <span class="pill pill--emerald">3 Domains</span>
-            </div>
-            <div class="skill-meter-list">
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Computer Networking Fundamentals</strong>
-                  <span>STRONG</span>
-                </div>
-                <p class="skill-meter-sub">TCP/IP, OSI model, subnetting, routing &amp; switching</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--strong"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Web Technologies &amp; Databases</strong>
-                  <span>STRONG</span>
-                </div>
-                <p class="skill-meter-sub">HTML/CSS/JS, SQL, PHP/MySQL</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--strong"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Cybersecurity Fundamentals</strong>
-                  <span>STRONG</span>
-                </div>
-                <p class="skill-meter-sub">CIA triad, OWASP, cryptography, firewalls/IDS concepts</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--strong"></div></div>
-              </div>
-            </div>
-          </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <span class="pill pill--mint" style="margin-bottom:0.75rem;">Strong</span>
+            <h3>Core Foundations</h3>
+            <ul class="skill-list">
+              <li>Computer Networking: TCP/IP, OSI, subnetting, routing</li>
+              <li>Web &amp; Databases: HTML/CSS/JS, SQL, PHP/MySQL</li>
+              <li>Cybersecurity Basics: CIA triad, OWASP, crypto, firewalls</li>
+            </ul>
+          </article>
 
-          <!-- Intermediate -->
-          <div class="card">
-            <div class="skill-group-head">
-              <h3>Intermediate Capabilities</h3>
-              <span class="pill pill--accent">5 Domains</span>
-            </div>
-            <div class="skill-meter-list">
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Network Simulation &amp; Packet Analysis</strong>
-                  <span>INTERMEDIATE</span>
-                </div>
-                <p class="skill-meter-sub">Cisco Packet Tracer, Wireshark</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--medium"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Linux &amp; CLI Administration</strong>
-                  <span>INTERMEDIATE</span>
-                </div>
-                <p class="skill-meter-sub">Ubuntu/Kali, Bash basics, log inspection</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--medium"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Windows System Fundamentals</strong>
-                  <span>INTERMEDIATE</span>
-                </div>
-                <p class="skill-meter-sub">Event Viewer, PowerShell, Active Directory basics</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--medium"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Programming &amp; Scripting</strong>
-                  <span>INTERMEDIATE</span>
-                </div>
-                <p class="skill-meter-sub">Python, C++, Java, Bash</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--medium"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Penetration Testing Basics</strong>
-                  <span>INTERMEDIATE</span>
-                </div>
-                <p class="skill-meter-sub">Nmap, Burp Suite, Metasploit, TryHackMe</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--medium"></div></div>
-              </div>
-            </div>
-          </div>
+          <article class="card reveal">
+            <span class="pill pill--lavender" style="margin-bottom:0.75rem;">Intermediate</span>
+            <h3 class="underline-primary">Practical Tooling</h3>
+            <ul class="skill-list">
+              <li>Packet Analysis: Cisco Packet Tracer, Wireshark</li>
+              <li>Linux CLI: Ubuntu, Kali, Bash basics, log review</li>
+              <li>Windows: Event Viewer, PowerShell, AD basics</li>
+              <li>Programming: Python, C++, Java, Bash</li>
+              <li>Pentest Basics: Nmap, Burp Suite, Metasploit, TryHackMe</li>
+            </ul>
+          </article>
 
-          <!-- Beginner / Priority Growth -->
-          <div class="card">
-            <div class="skill-group-head">
-              <h3>Beginner / Priority Gaps</h3>
-              <span class="pill pill--amber">3 Domains</span>
-            </div>
-            <div class="skill-meter-list">
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Cloud Computing &amp; Virtualization</strong>
-                  <span>BEGINNER</span>
-                </div>
-                <p class="skill-meter-sub">VMware/VirtualBox, AWS/Azure/GCP basics, Docker</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--beginner"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>Git / GitHub &amp; Documentation</strong>
-                  <span>BEGINNER</span>
-                </div>
-                <p class="skill-meter-sub">Version control, public technical write-ups</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--beginner"></div></div>
-              </div>
-              <div class="skill-meter-row">
-                <div class="skill-meter-top">
-                  <strong>SIEM &amp; Enterprise Log Analysis</strong>
-                  <span>PRIORITY GAP</span>
-                </div>
-                <p class="skill-meter-sub">Splunk SPL, Microsoft Sentinel KQL, Wazuh rules</p>
-                <div class="meter-track"><div class="meter-fill meter-fill--beginner" style="inline-size:18%;background:linear-gradient(90deg,var(--rose),var(--amber));"></div></div>
-              </div>
-            </div>
-          </div>
+          <article class="card gap-card reveal">
+            <span class="gap-bolt" aria-hidden="true">⚡</span>
+            <span class="pill pill--coral" style="margin-bottom:0.75rem;">Priority Gaps</span>
+            <h3>Areas to Improve</h3>
+            <ul class="skill-list">
+              <li>SIEM &amp; Queries: Splunk SPL, Sentinel KQL, Wazuh</li>
+              <li>IR Playbooks: Structured triage &amp; MITRE ATT&amp;CK</li>
+              <li>Cloud &amp; Virtualization: Docker, AWS/Azure/GCP logs</li>
+              <li>Git &amp; Documentation: Version control &amp; lab write-ups</li>
+            </ul>
+          </article>
         </div>
 
-        <h3 class="sub-heading">Table 1 — Skills Comparison &amp; Competency Gap Analysis</h3>
-        <div class="filter-bar reveal">
-          <div class="filter-pills" role="group" aria-label="Filter competency table">
-            <button type="button" class="filter-pill" data-skills-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-pill" data-skills-filter="strong" aria-pressed="false">Strong</button>
-            <button type="button" class="filter-pill" data-skills-filter="intermediate" aria-pressed="false">Intermediate</button>
-            <button type="button" class="filter-pill" data-skills-filter="gap" aria-pressed="false">Priority Gaps</button>
-          </div>
-          <span id="skillsFilterCount" class="filter-count" aria-live="polite">Showing 10 of 10 competencies</span>
-        </div>
-
-        <div tabindex="0" role="region" aria-labelledby="skills-table-caption" class="table-wrapper reveal">
-          <table id="skillsGapTable" class="data-table table-skills">
-            <caption id="skills-table-caption">Comparison of Current Capabilities Against SOC Analyst Requirements</caption>
+        <h3 class="table-heading">Table 1: Skills Comparison &amp; Gap Analysis</h3>
+        <div tabindex="0" role="region" aria-labelledby="skills-caption" class="table-wrapper reveal">
+          <table class="data-table table-skills">
+            <caption id="skills-caption">Current Capability Compared With SOC Analyst Requirements</caption>
             <thead>
               <tr>
                 <th scope="col">Career Requirement</th>
@@ -1218,161 +479,118 @@
               </tr>
             </thead>
             <tbody>
-              <tr data-category="strong">
-                <th scope="row">Computer Networking Fundamentals</th>
-                <td>Strong (TCP/IP, OSI, subnetting, routing/switching)</td>
-                <td>UniSZA core courses &amp; <a href="#ev-networkpro">NetworkPro Bootcamp</a></td>
-                <td><span class="pill pill--emerald">None / Minor</span></td>
-                <td>Maintain sharpness with live attack traffic and VLAN segmentation labs.</td>
+              <tr>
+                <th scope="row">Networking Fundamentals</th>
+                <td>Strong (TCP/IP, OSI, subnetting, routing)</td>
+                <td>UniSZA courses &amp; <a href="#ev-networkpro">NetworkPro Bootcamp</a></td>
+                <td><span class="pill pill--mint">Minor</span></td>
+                <td>Practice spotting attack traffic in live lab topologies.</td>
               </tr>
-              <tr data-category="strong">
-                <th scope="row">Cybersecurity Fundamentals</th>
-                <td>Strong (CIA triad, OWASP, cryptography, firewall/IDS concepts)</td>
-                <td>BCS coursework &amp; <a href="#ev-dean1">Dean's List Sem 1–2</a></td>
-                <td><span class="pill pill--emerald">Minor</span></td>
-                <td>Translate theory into recognized cert prep (CompTIA Security+ SY0-701).<a href="#ref-4" class="cite">[4]</a></td>
+              <tr>
+                <th scope="row">Cybersecurity Concepts</th>
+                <td>Strong (CIA, OWASP, crypto, IDS concepts)</td>
+                <td><a href="#ev-dean1">Dean's List Awards (Sem 1 &amp; 2)</a></td>
+                <td><span class="pill pill--mint">Minor</span></td>
+                <td>Prepare toward CompTIA Security+ exam objectives.<a href="#ref-4" class="cite-link">[4]</a></td>
               </tr>
-              <tr data-category="strong">
-                <th scope="row">Web Technologies &amp; Databases</th>
+              <tr>
+                <th scope="row">Web &amp; Database Basics</th>
                 <td>Strong (HTML/CSS/JS, SQL, PHP/MySQL)</td>
-                <td>Diploma &amp; Degree coursework/projects</td>
-                <td><span class="pill pill--emerald">None / Minor</span></td>
-                <td>Apply SQL/web intuition to spot SQLi, XSS, and API abuse inside WAF/HTTP logs.<a href="#ref-6" class="cite">[6]</a></td>
+                <td>Diploma (3.63) &amp; Degree coursework</td>
+                <td><span class="pill pill--mint">Minor</span></td>
+                <td>Recognize SQLi and XSS traces inside HTTP/WAF logs.<a href="#ref-6" class="cite-link">[6]</a></td>
               </tr>
-              <tr data-category="intermediate">
-                <th scope="row">Packet Analysis &amp; Simulation</th>
-                <td>Intermediate (Cisco Packet Tracer, Wireshark)</td>
-                <td>Lab exercises &amp; NetworkPro exposure</td>
-                <td><span class="pill pill--accent">Minor</span></td>
-                <td>Practice decoding C2 beaconing, DNS tunneling, and encrypted flow anomalies.</td>
+              <tr>
+                <th scope="row">Packet &amp; Log Inspection</th>
+                <td>Intermediate (Wireshark, Event Viewer, Linux CLI)</td>
+                <td>University lab exercises &amp; VM practice</td>
+                <td><span class="pill pill--lavender">Moderate</span></td>
+                <td>Drill Sysmon event IDs, AD auth, and C2 traffic patterns.</td>
               </tr>
-              <tr data-category="intermediate">
-                <th scope="row">Linux &amp; Windows Log Inspection</th>
-                <td>Intermediate (Ubuntu/Kali, Event Viewer, PowerShell, AD basics)</td>
-                <td>OS labs &amp; personal VM practice</td>
-                <td><span class="pill pill--accent">Moderate</span></td>
-                <td>Drill Sysmon event IDs, Kerberos/AD logs, and Linux <code>auth.log</code> / auditd hunting.</td>
-              </tr>
-              <tr data-category="intermediate">
-                <th scope="row">Programming &amp; Security Scripting</th>
+              <tr>
+                <th scope="row">Scripting &amp; Automation</th>
                 <td>Intermediate (Python, C++, Java, Bash)</td>
-                <td>CS Diploma &amp; Degree programming modules</td>
-                <td><span class="pill pill--accent">Moderate</span></td>
-                <td>Build Python scripts parsing JSON/CSV logs and enriching IoCs via APIs.</td>
+                <td>CS Diploma &amp; Degree coding modules</td>
+                <td><span class="pill pill--lavender">Moderate</span></td>
+                <td>Build Python scripts to parse logs and enrich IoCs.</td>
               </tr>
-              <tr data-category="intermediate">
-                <th scope="row">Offensive / Pentest Awareness</th>
-                <td>Intermediate (Nmap, Burp Suite, Metasploit, TryHackMe)</td>
-                <td>Hands-on lab rooms &amp; practical sessions</td>
-                <td><span class="pill pill--accent">Minor</span></td>
-                <td>Pair offensive steps with defensive detection rules (Sigma / Wazuh alerts).</td>
+              <tr>
+                <th scope="row">Offensive Awareness</th>
+                <td>Intermediate (Nmap, Burp, Metasploit, TryHackMe)</td>
+                <td>Guided lab rooms &amp; practical coursework</td>
+                <td><span class="pill pill--mint">Minor</span></td>
+                <td>Pair attack steps with matching detection rules.</td>
               </tr>
-              <tr data-category="gap">
-                <th scope="row">Enterprise SIEM &amp; Query Languages</th>
-                <td>Beginner / No production exposure (Splunk, Sentinel, Wazuh)</td>
-                <td>Self-assessed gap (no lab repo yet)</td>
-                <td><span class="pill pill--rose">Major</span></td>
-                <td>Deploy Wazuh home lab; learn Splunk SPL &amp; Sentinel KQL search workflows.<a href="#ref-12" class="cite">[12]</a></td>
+              <tr>
+                <th scope="row">SIEM &amp; IR Playbooks</th>
+                <td>Beginner (no production SIEM experience)</td>
+                <td>Self-assessed gap</td>
+                <td><span class="pill pill--coral">Major</span></td>
+                <td>Build a Wazuh home lab; practice SPL/KQL and ATT&amp;CK.<a href="#ref-3" class="cite-link">[3]</a><a href="#ref-12" class="cite-link">[12]</a></td>
               </tr>
-              <tr data-category="gap">
-                <th scope="row">Incident Response &amp; MITRE ATT&amp;CK</th>
-                <td>Beginner (conceptual familiarity only)</td>
-                <td>Course lectures; no playbook write-ups yet</td>
-                <td><span class="pill pill--amber">Moderate–Major</span></td>
-                <td>Complete structured triage drills mapped to NIST SP 800-61 &amp; ATT&amp;CK.<a href="#ref-3" class="cite">[3]</a><a href="#ref-7" class="cite">[7]</a></td>
-              </tr>
-              <tr data-category="gap">
-                <th scope="row">Cloud Virtualization, Git &amp; Docs</th>
-                <td>Beginner (VirtualBox/VMware, Docker/cloud basics, Git)</td>
+              <tr>
+                <th scope="row">Cloud, Docker &amp; Git Docs</th>
+                <td>Beginner (basic VMware/VirtualBox &amp; Git)</td>
                 <td>Early self-learning stage</td>
-                <td><span class="pill pill--amber">Moderate</span></td>
-                <td>Publish version-controlled GitHub lab docs, architecture diagrams, and cloud log demos.</td>
+                <td><span class="pill pill--sun">Moderate</span></td>
+                <td>Learn cloud audit logs and publish lab write-ups on GitHub.</td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <p class="disclaimer-note"><strong>Self-Assessment Note:</strong> Ratings reflect an honest qualitative benchmark of my current capability as a Year 2, Semester 3 student (December 2026) relative to entry-level Tier-1 SOC Analyst expectations. Strong soft skills—communication, leadership, and composure—are separately evidenced through <a href="#ev-roboshop1">Roboshop Technologies</a>.</p>
-
-        <h3 class="sub-heading">Top 4 Priority Competency Gaps</h3>
-        <div class="grid-4 reveal">
-          <div class="card">
-            <span class="pill pill--rose" style="margin-block-end:0.65rem;">Priority 1 · Major</span>
-            <h4>Enterprise SIEM &amp; Queries</h4>
-            <p>Moving from single-host Wireshark captures to correlating multi-source logs in Splunk (SPL), Microsoft Sentinel (KQL), or Wazuh.</p>
-          </div>
-          <div class="card">
-            <span class="pill pill--amber" style="margin-block-end:0.65rem;">Priority 2 · High</span>
-            <h4>IR Playbooks &amp; ATT&amp;CK</h4>
-            <p>Practicing structured alert triage, containment decisions, and formal incident documentation mapped to MITRE ATT&amp;CK techniques.</p>
-          </div>
-          <div class="card">
-            <span class="pill pill--amber" style="margin-block-end:0.65rem;">Priority 3 · Medium</span>
-            <h4>Cloud &amp; Virtualization</h4>
-            <p>Gaining confidence with Docker, multi-VM lab networks, and basic AWS/Azure audit logging for hybrid SOC environments.</p>
-          </div>
-          <div class="card">
-            <span class="pill pill--accent" style="margin-block-end:0.65rem;">Priority 4 · Medium</span>
-            <h4>Automation &amp; GitHub Portfolio</h4>
-            <p>Turning scripts and lab findings into clean, version-controlled public write-ups that recruiters can inspect before interviews.</p>
-          </div>
-        </div>
+        <p class="note-strip"><strong>Note:</strong> Soft skills (communication, leadership, teamwork, and calm troubleshooting) are strongly supported by my role as Head of Trainer at <a href="#ev-roboshop1">Roboshop Technologies</a>.</p>
       </div>
     </section>
 
     <!-- ================================================================
-         07 / PERSONAL CAREER DEVELOPMENT PLAN
+         06 / PERSONAL CAREER DEVELOPMENT PLAN
          ================================================================ -->
-    <section id="development-plan" class="section section--subtle">
+    <section id="plan" class="section-block">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">07 / Development Plan</p>
-          <h2 class="section-title">Realistic Pre-Internship &amp; Career Action Plan</h2>
-          <p class="section-lead">Built directly around my real UniSZA schedule—from <strong>Week 12, Semester 3 (December 2026)</strong> to my <strong>Semester 5 Industrial Training (October 2027)</strong> and post-graduation progression.</p>
-        </header>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>06. Personal Development Plan</h2>
+          <p class="section-sub">Realistic goals from university studies through long-term career growth</p>
+        </div>
 
-        <div class="roadmap-phases reveal">
-          <article class="card phase-card">
-            <span class="pill pill--accent">Phase 1 · 9–10 Months</span>
-            <h3>Pre-Internship Intensive (Jan – Sep 2027)</h3>
-            <p style="font-size:0.88rem;margin-block-end:0.75rem;">Close my highest-priority SIEM, IR, cloud, and portfolio gaps while keeping my CGPA strong before Semester 5 internship applications.</p>
+        <div class="grid-3">
+          <article class="card plan-card reveal">
+            <span class="pill pill--primary" style="margin-bottom:0.75rem;">Short-Term</span>
+            <h3>During University Studies</h3>
             <ul>
-              <li>Complete TryHackMe SOC Level 1 &amp; Cisco NetAcad CyberOps/Junior Analyst learning paths.<a href="#ref-5" class="cite">[5]</a><a href="#ref-12" class="cite">[12]</a></li>
-              <li>Build a local <strong>Wazuh SIEM Home Lab</strong> simulating attacks with custom detection rules.</li>
-              <li>Ship a Python IoC-enrichment / log-parsing script on GitHub with clean README write-ups.</li>
-              <li>Complete CompTIA Security+ (SY0-701) preparation and tailor CV/LinkedIn for SOC internships.<a href="#ref-4" class="cite">[4]</a></li>
+              <li>Complete TryHackMe SOC Level 1 learning path.<a href="#ref-12" class="cite-link">[12]</a></li>
+              <li>Finish Cisco NetAcad Junior Cybersecurity Analyst track.<a href="#ref-5" class="cite-link">[5]</a></li>
+              <li>Set up a local Wazuh SIEM home lab with sample attacks.</li>
+              <li>Publish clean lab write-ups and scripts on GitHub.</li>
             </ul>
           </article>
 
-          <article class="card phase-card phase-card--2">
-            <span class="pill pill--emerald">Phase 2 · Semester 5</span>
-            <h3>Industrial Training (Oct 2027 – Early 2028)</h3>
-            <p style="font-size:0.88rem;margin-block-end:0.75rem;">Transition from simulated labs into real enterprise monitoring workflows inside a Malaysian MSSP, bank, telco, or security team.</p>
+          <article class="card plan-card reveal">
+            <span class="pill pill--sun" style="margin-bottom:0.75rem;">Medium-Term</span>
+            <h3 class="underline-primary">1 to 3 Years After Graduation</h3>
             <ul>
-              <li>Secure a SOC Analyst, Cyber Operations, or Network Security internship slot.</li>
-              <li>Gain hands-on exposure to live ticket queues, SLA timers, EDR alerts, and escalations.</li>
-              <li>Maintain a sanitized weekly learning log documenting triage patterns (zero confidential data).</li>
-              <li>Shadow senior Tier-2/Tier-3 analysts to understand threat hunting &amp; rule tuning.</li>
+              <li>Earn CompTIA Security+ and CyberOps Associate or BTL1.<a href="#ref-4" class="cite-link">[4]</a></li>
+              <li>Build experience in a Tier 1 SOC Analyst role.</li>
+              <li>Develop Python automation tools for alert enrichment.</li>
+              <li>Participate in CTFs and Malaysian cybersecurity communities.</li>
             </ul>
           </article>
 
-          <article class="card phase-card phase-card--3">
-            <span class="pill pill--indigo">Phase 3 · Post-Graduation</span>
-            <h3>Early Career Growth (2028 – 2030)</h3>
-            <p style="font-size:0.88rem;margin-block-end:0.75rem;">Establish myself professionally as a dependable frontline defender, then deepen into specialized detection or threat intelligence.</p>
+          <article class="card plan-card reveal">
+            <span class="pill pill--mint" style="margin-bottom:0.75rem;">Long-Term</span>
+            <h3>3 to 5 Years After Graduation</h3>
             <ul>
-              <li>Sit for <strong>CompTIA Security+</strong> (if not completed earlier) followed by <strong>BTL1</strong> or <strong>CySA+</strong>.<a href="#ref-4" class="cite">[4]</a></li>
-              <li>Step into a full-time <strong>Tier 1 SOC Analyst</strong> role and aim to advance to Tier 2 Incident Responder.</li>
-              <li>Contribute regularly to blue-team CTFs, Malaysian cybersecurity meetups, and LinkedIn write-ups.</li>
-              <li>Explore specialization paths: Threat Hunting, Cloud SOC, or CTI.</li>
+              <li>Advance to Tier 2 Incident Responder or Threat Hunter.</li>
+              <li>Pursue CompTIA CySA+ or cloud security specialization.<a href="#ref-4" class="cite-link">[4]</a></li>
+              <li>Strengthen detection engineering and threat intelligence skills.</li>
+              <li>Mentor junior analysts and share practical knowledge.</li>
             </ul>
           </article>
         </div>
 
-        <h3 class="sub-heading">Table 2 — Measurable Personal Development Action Plan</h3>
-        <div tabindex="0" role="region" aria-labelledby="plan-table-caption" class="table-wrapper reveal">
+        <h3 class="table-heading">Table 2: Measurable Action Plan</h3>
+        <div tabindex="0" role="region" aria-labelledby="plan-caption" class="table-wrapper reveal">
           <table class="data-table table-plan">
-            <caption id="plan-table-caption">Actionable Development Goals Directly Linked to Identified Competency Gaps</caption>
+            <caption id="plan-caption">Specific Actions, Expected Evidence, and Realistic Timelines</caption>
             <thead>
               <tr>
                 <th scope="col">Goal</th>
@@ -1383,529 +601,283 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Build core SOC triage &amp; alert-handling skills</th>
-                <td>Complete the <strong>TryHackMe SOC Level 1</strong> learning path (SIEM, traffic analysis, endpoint security, phishing, incident handling).<a href="#ref-12" class="cite">[12]</a></td>
-                <td>Verified completion certificate &amp; public TryHackMe profile badge</td>
-                <td>Jan – Mar 2027 (3 months)</td>
+                <th scope="row">Build SOC triage fundamentals</th>
+                <td>Complete TryHackMe SOC Level 1 path covering SIEM, phishing, and traffic analysis.<a href="#ref-12" class="cite-link">[12]</a></td>
+                <td>Completion certificate and public profile badge</td>
+                <td>3 Months</td>
               </tr>
               <tr>
-                <th scope="row">Reinforce vendor-aligned defensive fundamentals</th>
-                <td>Complete <strong>Cisco NetAcad Junior Cybersecurity Analyst</strong> career track focusing on monitoring and threat defense.<a href="#ref-5" class="cite">[5]</a></td>
-                <td>Issued Credly digital badge linked on LinkedIn</td>
-                <td>Jan – Apr 2027 (4 months)</td>
+                <th scope="row">Strengthen defensive networking</th>
+                <td>Complete Cisco NetAcad Junior Cybersecurity Analyst learning track.<a href="#ref-5" class="cite-link">[5]</a></td>
+                <td>Verified Credly digital badge on LinkedIn</td>
+                <td>4 Months</td>
               </tr>
               <tr>
-                <th scope="row">Close Enterprise SIEM &amp; query-language gap</th>
-                <td>Deploy a multi-VM <strong>Wazuh SIEM Home Lab</strong> (Manager + Windows/Ubuntu agents + Kali attacker), simulate SSH brute force &amp; port scans, and write custom detection rules.</td>
-                <td>Public GitHub repo with architecture diagram, rule XML, screenshots &amp; triage write-up</td>
-                <td>Mar – May 2027 (3 months)</td>
+                <th scope="row">Close SIEM &amp; IR playbook gap</th>
+                <td>Deploy a Wazuh home lab, simulate attacks, and document 5 alerts mapped to MITRE ATT&amp;CK.<a href="#ref-3" class="cite-link">[3]</a></td>
+                <td>GitHub repository with rules, screenshots, and reports</td>
+                <td>4 Months</td>
               </tr>
               <tr>
-                <th scope="row">Strengthen IR playbooks &amp; MITRE ATT&amp;CK mapping</th>
-                <td>Complete 5 guided incident investigation labs (e.g., LetsDefend / CyberDefenders) documenting root cause, containment, and ATT&amp;CK IDs.<a href="#ref-3" class="cite">[3]</a><a href="#ref-7" class="cite">[7]</a></td>
-                <td>5 structured PDF/Markdown incident reports stored on GitHub</td>
-                <td>Apr – Jun 2027 (3 months)</td>
+                <th scope="row">Improve scripting &amp; Git habits</th>
+                <td>Write a Python log analyzer with IoC API lookup and manage updates using Git.</td>
+                <td>Documented GitHub repository with sample output</td>
+                <td>3 Months</td>
               </tr>
               <tr>
-                <th scope="row">Develop security automation &amp; Git habits</th>
-                <td>Write a <strong>Python Log Analyzer &amp; IoC Enrichment Script</strong> querying VirusTotal/AbuseIPDB APIs to flag suspicious IPs from sample Apache/auth logs; manage via Git commits.</td>
-                <td>Documented GitHub repository with README, sample output &amp; clean commit history</td>
-                <td>May – Jul 2027 (2.5 months)</td>
+                <th scope="row">Gain baseline cloud literacy</th>
+                <td>Complete introductory AWS/Azure logging, Docker, and KQL labs.<a href="#ref-9" class="cite-link">[9]</a></td>
+                <td>Lab notes and KQL query cheat sheet</td>
+                <td>6 Months</td>
               </tr>
               <tr>
-                <th scope="row">Build baseline cloud telemetry literacy</th>
-                <td>Complete introductory cloud security labs (AWS CloudTrail / Azure Monitor &amp; KQL basics) using Docker &amp; free-tier sandboxes.<a href="#ref-9" class="cite">[9]</a></td>
-                <td>Lab notes + KQL query cheat sheet published on GitHub</td>
-                <td>Jun – Aug 2027 (2 months)</td>
-              </tr>
-              <tr>
-                <th scope="row">Prepare for Security+ &amp; internship interviews</th>
-                <td>Study <strong>CompTIA Security+ (SY0-701)</strong> exam objectives with timed practice tests; join at least 1 local CTF or webinar; tailor SOC resume &amp; LinkedIn profile.<a href="#ref-4" class="cite">[4]</a></td>
-                <td>Consistent 80%+ mock test logs, updated CV/LinkedIn &amp; 15+ internship applications sent</td>
-                <td>Jul – Sep 2027 (3 months)</td>
-              </tr>
-              <tr>
-                <th scope="row">Gain real enterprise SOC experience</th>
-                <td>Complete <strong>Semester 5 Industrial Training</strong> inside a SOC/MSSP/cybersecurity unit, handling supervised triage, log reviews, and documentation.</td>
-                <td>Internship completion letter, supervisor evaluation &amp; anonymized learning portfolio</td>
-                <td>Oct 2027 – Early 2028</td>
+                <th scope="row">Achieve industry certifications</th>
+                <td>Prepare for and sit CompTIA Security+, then progress toward CySA+ or BTL1.<a href="#ref-4" class="cite-link">[4]</a></td>
+                <td>Official certification badge and career progression</td>
+                <td>1 to 2 Years</td>
               </tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
 
-        <div class="callout-banner reveal">
-          <div>
-            <h3>Progress Tracking &amp; Accountability</h3>
-            <p>I will review this plan monthly against concrete deliverables—GitHub commits, lab reports, mock exam scores, and verified badges—rather than passive video-watching hours, ensuring I enter <strong>October 2027</strong> internship interviews with verifiable artifacts.</p>
-          </div>
-          <span class="pill pill--emerald">Target: Intern-Ready by Sep 2027</span>
+    <!-- ================================================================
+         07 / SUPPORTING EVIDENCE GALLERY
+         ================================================================ -->
+    <section id="evidence" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>07. Supporting Evidence</h2>
+          <p class="section-sub">Real certificates · Leadership experience · Malaysian job market proof</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- 1. Dean's List Sem 1 -->
+          <article id="ev-dean1" class="card evidence-card reveal" data-title="Anugerah Dekan (Semester I Sesi 2025/2026)" data-caption="Dean's List Award presented at Majlis Anugerah Cemerlang on 2 December 2026 by the Faculty of Informatics and Computing (FIK), UniSZA.">
+            <div class="evidence-thumb" role="button" tabindex="0" data-open-modal aria-label="View Dean's List Semester I certificate">
+              <img src="assets/dean-sem1.png" alt="Dean's List Award certificate for Semester I Sesi 2025/2026 at UniSZA" loading="lazy">
+            </div>
+            <div class="evidence-body">
+              <span class="pill pill--mint" style="align-self:flex-start;">Academic</span>
+              <h3>Dean's List Award (Sem I)</h3>
+              <p>FIK UniSZA · Sesi 2025/2026 (2 Dec 2026), supporting my 3.93 / 4.00 degree CGPA.</p>
+              <div class="evidence-actions">
+                <button type="button" class="btn btn-sun btn-sm" data-open-modal>View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Dean's List Sem 2 -->
+          <article id="ev-dean2" class="card evidence-card reveal" data-title="Anugerah Dekan (Semester II Sesi 2025/2026)" data-caption="Consecutive Dean's List Award presented at Majlis Anugerah Cemerlang on 2 December 2026 by the Faculty of Informatics and Computing (FIK), UniSZA.">
+            <div class="evidence-thumb" role="button" tabindex="0" data-open-modal aria-label="View Dean's List Semester II certificate">
+              <img src="assets/dean-sem2.png" alt="Dean's List Award certificate for Semester II Sesi 2025/2026 at UniSZA" loading="lazy">
+            </div>
+            <div class="evidence-body">
+              <span class="pill pill--mint" style="align-self:flex-start;">Academic</span>
+              <h3>Dean's List Award (Sem II)</h3>
+              <p>Consecutive Dean's List recognition (2 Dec 2026, FIK UniSZA) for academic consistency.</p>
+              <div class="evidence-actions">
+                <button type="button" class="btn btn-sun btn-sm" data-open-modal>View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. NetworkPro Bootcamp -->
+          <article id="ev-networkpro" class="card evidence-card reveal" data-title="NetworkPro Bootcamp Certificate" data-pdf="assets/networkpro-bootcamp.pdf" data-caption="Certificate of Participation for NetworkPro Bootcamp: Professional Networking Skills Programme (21 to 23 October 2026), organized by FIK UniSZA and co-organized by Forziq Sdn. Bhd.">
+            <div class="evidence-thumb" role="button" tabindex="0" data-open-modal aria-label="View NetworkPro Bootcamp certificate">
+              <img src="assets/networkpro-bootcamp.png" alt="NetworkPro Bootcamp Certificate of Participation" loading="lazy">
+            </div>
+            <div class="evidence-body">
+              <span class="pill pill--primary" style="align-self:flex-start;">Training</span>
+              <h3>NetworkPro Bootcamp</h3>
+              <p>21 to 23 Oct 2026 · Professional networking skills programme by FIK UniSZA &amp; Forziq Sdn. Bhd.</p>
+              <div class="evidence-actions">
+                <button type="button" class="btn btn-sun btn-sm" data-open-modal>View</button>
+                <a href="assets/networkpro-bootcamp.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-sm">Open PDF ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Roboshop Stage Lead -->
+          <article id="ev-roboshop1" class="card evidence-card reveal" data-title="Roboshop Technologies: Session Lead" data-caption="Leading a live STEM workshop on stage as STEM Tech Trainer and Head of Trainer at Roboshop Technologies, showing clear communication and composure.">
+            <div class="evidence-thumb" role="button" tabindex="0" data-open-modal aria-label="View Roboshop stage presentation photo">
+              <img src="assets/roboshop-trainer-1.jpg" alt="Leading a live STEM workshop on stage at an MDEC event" loading="lazy" style="object-position:center 20%;">
+            </div>
+            <div class="evidence-body">
+              <span class="pill pill--sun" style="align-self:flex-start;">Leadership</span>
+              <h3>Roboshop: Session Lead</h3>
+              <p>Delivering a live STEM workshop on stage as Head of Trainer at Roboshop Technologies.</p>
+              <div class="evidence-actions">
+                <button type="button" class="btn btn-sun btn-sm" data-open-modal>View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Roboshop Mentoring -->
+          <article id="ev-roboshop2" class="card evidence-card reveal" data-title="Roboshop Technologies: Hands-On Mentoring" data-caption="Guiding students through live robotics assembly and real-time troubleshooting at Roboshop Technologies, strengthening patience and problem solving.">
+            <div class="evidence-thumb" role="button" tabindex="0" data-open-modal aria-label="View Roboshop hands-on mentoring photo">
+              <img src="assets/roboshop-trainer-2.jpg" alt="Hands-on robotics mentoring and troubleshooting with students" loading="lazy" style="object-position:center 20%;">
+            </div>
+            <div class="evidence-body">
+              <span class="pill pill--sun" style="align-self:flex-start;">Leadership</span>
+              <h3>Roboshop: Mentoring</h3>
+              <p>Hands-on hardware mentoring and live fault troubleshooting with workshop participants.</p>
+              <div class="evidence-actions">
+                <button type="button" class="btn btn-sun btn-sm" data-open-modal>View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Hong Leong Bank SOC Job Ad -->
+          <article id="ev-jobad" class="card evidence-card reveal" data-title="Hong Leong Bank Berhad: SOC Analyst (LinkedIn)" data-caption="Active Malaysian SOC Analyst job listing on LinkedIn (Selangor, On-site, Full-time), verifying real local hiring demand in the banking sector.">
+            <div class="evidence-thumb evidence-thumb--contain" role="button" tabindex="0" data-open-modal aria-label="View Hong Leong Bank SOC Analyst job listing">
+              <img src="assets/job-ad-soc-my.png" alt="LinkedIn job listing for SOC Analyst at Hong Leong Bank Berhad" loading="lazy">
+            </div>
+            <div class="evidence-body">
+              <span class="pill pill--lavender" style="align-self:flex-start;">Job Market</span>
+              <h3>Hong Leong Bank: SOC Analyst</h3>
+              <p>Selangor, Malaysia · Full-time LinkedIn listing confirming real local banking demand.</p>
+              <div class="evidence-actions">
+                <button type="button" class="btn btn-sun btn-sm" data-open-modal>View</button>
+                <a href="#references" class="btn btn-white btn-sm">Portals ↓</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         08 / PERSONAL REFLECTION & COMMITMENT
+         08 / PERSONAL REFLECTION
          ================================================================ -->
-    <section id="reflection" class="section">
+    <section id="reflection" class="section-block">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">08 / Personal Reflection</p>
-          <h2 class="section-title">Honest Reflection on My Career Exploration</h2>
-          <p class="section-lead">Stepping back to look honestly at what surprised me, what changed in how I view network security, where I still fall short, and the very first move I am committing to.</p>
-        </header>
-
-        <div class="reflection-stack reveal">
-          <article class="reflection-card">
-            <div class="reflection-label">
-              <span class="reflection-num">01 / Career Insight</span>
-              <h3>What I Learned About Becoming a SOC Analyst</h3>
-            </div>
-            <p>Before researching actual job expectations and NIST NICE work roles<a href="#ref-1" class="cite">[1]</a>, I pictured a SOC Analyst mostly watching red alerts flash on a monitor. What I actually learned is how methodical, evidence-driven, and communication-heavy the job is. Good analysts verify context across multiple logs, rule out false positives cleanly, map attacker behavior, and write crisp escalation notes that Tier-2 responders can act on immediately.</p>
-          </article>
-
-          <article class="reflection-card">
-            <div class="reflection-label">
-              <span class="reflection-num">02 / Mindset Shift</span>
-              <h3>How My Understanding of Network Security Changed</h3>
-            </div>
-            <p>Earlier in my diploma and early degree semesters, I thought network security mainly meant building walls—setting up firewall rules, encrypting links, or configuring VLANs so outsiders stay out. Investigating SOC workflows and Zero Trust<a href="#ref-10" class="cite">[10]</a> shifted my mindset from <em>pure prevention</em> to <em>continuous visibility and detection</em>. No perimeter is perfect forever; defending real networks requires assuming threats will probe every layer and catching abnormal behavior early.</p>
-          </article>
-
-          <article class="reflection-card">
-            <div class="reflection-label">
-              <span class="reflection-num">03 / Existing Strengths</span>
-              <h3>Which Existing Skills Help Me Enter This Career</h3>
-            </div>
-            <p>My strongest advantage is combining a solid academic base—a <strong>3.93 CGPA</strong>, strong TCP/IP and web/database grounding, and hands-on <strong>NetworkPro Bootcamp</strong> exposure—with a genuine personal habit of spotting small errors and inconsistencies fast. Pairing that with real leadership and calm troubleshooting as <strong>Head of Trainer at Roboshop Technologies</strong> gives me communication maturity that many entry-level candidates are still developing.</p>
-          </article>
-
-          <article class="reflection-card">
-            <div class="reflection-label">
-              <span class="reflection-num">04 / Biggest Gap</span>
-              <h3>My Most Important Competency Gap</h3>
-            </div>
-            <p>If I am completely honest, my single biggest gap is lack of hands-on <strong>enterprise SIEM log correlation and structured incident-response practice</strong>. Knowing networking concepts and inspecting isolated Wireshark captures in class is valuable, but it is not the same as querying thousands of cross-system events in Splunk, Sentinel, or Wazuh under time pressure and documenting a formal triage decision.</p>
-          </article>
-
-          <article class="reflection-card">
-            <div class="reflection-label">
-              <span class="reflection-num">05 / First Commitment</span>
-              <h3>The First Concrete Action I Am Committed to Taking</h3>
-            </div>
-            <p>Right after completing Semester 3 finals in <strong>January 2027</strong>, my first committed step is enrolling in the <strong>TryHackMe SOC Level 1</strong> learning path<a href="#ref-12" class="cite">[12]</a> alongside setting up a local <strong>Wazuh SIEM home lab</strong> using VirtualBox/Docker. Documenting each lab alert and detection rule on GitHub will simultaneously close my SIEM, IR, and technical-documentation gaps well before my <strong>October 2027</strong> internship.</p>
-          </article>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>08. Personal Reflection</h2>
+          <p class="section-sub">Honest takeaways from exploring my career path</p>
         </div>
 
-        <div class="motto-box reveal">
-          <blockquote>"Notice the detail others scroll past, verify the evidence, and leave the network stronger than you found it."</blockquote>
-          <cite>— Wan Khairul Hakim bin Wan Kaswadi · CSA30203 Personal Commitment</cite>
+        <div class="reflection-grid">
+          <article class="card reveal">
+            <h3>1. What I Learned</h3>
+            <p>A SOC Analyst does much more than watch alerts flash on screen. The role takes careful checking across logs, clear judgment to drop false positives, and crisp written notes so teammates can act fast.<a href="#ref-1" class="cite-link">[1]</a></p>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="underline-primary">2. Mindset Shift</h3>
+            <p>I used to see network security mostly as building walls with firewalls and VLANs. Learning about SOC operations and Zero Trust shifted my view toward continuous monitoring and spotting abnormal behavior early.<a href="#ref-10" class="cite-link">[10]</a></p>
+          </article>
+
+          <article class="card reveal">
+            <h3>3. My Existing Strengths</h3>
+            <p>My academic track (Diploma 3.63, Degree 3.93), NetworkPro Bootcamp exposure, quick eye for spotting errors, and leadership at Roboshop Technologies give me a strong, dependable base to build from.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="underline-primary">4. Most Important Gap</h3>
+            <p>My biggest gap is real hands-on experience with enterprise SIEM platforms and structured incident response playbooks. Classroom labs build theory, but querying multi-source logs in a SIEM takes dedicated practice.</p>
+          </article>
+
+          <article class="card reflection-highlight reveal">
+            <span class="reflect-star" aria-hidden="true">✦</span>
+            <h3>5. My First Commitment</h3>
+            <p>My first step during university studies is completing the TryHackMe SOC Level 1 path and building a local Wazuh SIEM home lab, documenting every detection rule and investigation note openly on GitHub.<a href="#ref-12" class="cite-link">[12]</a></p>
+            <span class="pill">#Learn · #Detect · #Grow</span>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         09 / SUPPORTING EVIDENCE & CREDENTIALS GALLERY
+         09 / CAREER RESOURCES & REFERENCES
          ================================================================ -->
-    <section id="evidence" class="section section--subtle">
+    <section id="references" class="section-alt">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">09 / Supporting Evidence</p>
-          <h2 class="section-title">Verified Achievements, Work Experience &amp; Market Evidence</h2>
-          <p class="section-lead">Click any card to inspect the original certificate, photo, or job market screenshot full-screen inside the Lightbox viewer.</p>
-        </header>
-
-        <div class="evidence-kpis reveal">
-          <div class="kpi-card">
-            <div class="kpi-value kpi-value--emerald" data-count-to="2" data-pad="2">02</div>
-            <div class="kpi-label">Dean's List Awards (Sem 1 &amp; 2)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value kpi-value--accent" data-count-to="1" data-pad="2">01</div>
-            <div class="kpi-label">NetworkPro Bootcamp Cert</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value" data-count-to="2" data-pad="2">02</div>
-            <div class="kpi-label">Roboshop Leadership Photos</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value" data-count-to="4" data-pad="2">04</div>
-            <div class="kpi-label">Job Market Portals Referenced</div>
-          </div>
+        <div class="section-header reveal">
+          <h2><span class="diamond" aria-hidden="true">⟡</span>09. Job Portals &amp; References</h2>
+          <p class="section-sub">Malaysian career research portals and cited industry sources</p>
         </div>
 
-        <div class="filter-bar reveal">
-          <div class="filter-pills" role="group" aria-label="Filter evidence gallery">
-            <button type="button" class="filter-pill" data-evidence-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-pill" data-evidence-filter="academic" aria-pressed="false">Academic</button>
-            <button type="button" class="filter-pill" data-evidence-filter="training" aria-pressed="false">Technical Training</button>
-            <button type="button" class="filter-pill" data-evidence-filter="leadership" aria-pressed="false">Leadership &amp; Work</button>
-            <button type="button" class="filter-pill" data-evidence-filter="market" aria-pressed="false">Job Market</button>
-          </div>
-          <span id="evidenceFilterCount" class="filter-count" aria-live="polite">Showing 6 of 6 items</span>
-        </div>
-
-        <div class="evidence-grid reveal">
-          <!-- Academic 1 -->
-          <article id="ev-dean1" class="card evidence-card" data-category="academic" data-title="Anugerah Dekan — Semester I Sesi 2025/2026" data-file="assets/dean-sem1.png" data-caption="Anugerah Dekan (Dean's List Award) — Semester I Sesi 2025/2026, presented during Majlis Anugerah Cemerlang on 2 December 2026 by the Faculty of Informatics and Computing (FIK), UniSZA.">
-            <div class="evidence-media" role="button" tabindex="0" data-open-evidence aria-label="Inspect Dean's List Award Semester 1">
-              <img src="assets/dean-sem1.png" alt="Dean's List Award Certificate for Semester I Sesi 2025/2026 at UniSZA" loading="lazy" style="object-position:center top;">
-              <div class="evidence-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                <strong>Dean's List · Sem 1</strong>
-                <code>assets/dean-sem1.png</code>
-              </div>
-            </div>
-            <div class="evidence-body">
-              <span class="pill pill--emerald" style="align-self:flex-start;">Academic</span>
-              <h3>Dean's List Award (Semester I, 2025/2026)</h3>
-              <p>Awarded at Majlis Anugerah Cemerlang (2 Dec 2026, FIK UniSZA), supporting my 3.93 / 4.00 CGPA.</p>
-              <div class="evidence-actions">
-                <button type="button" class="btn btn-ghost" data-open-evidence>Inspect Full View</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Academic 2 -->
-          <article id="ev-dean2" class="card evidence-card" data-category="academic" data-title="Anugerah Dekan — Semester II Sesi 2025/2026" data-file="assets/dean-sem2.png" data-caption="Consecutive Anugerah Dekan (Dean's List Award) — Semester II Sesi 2025/2026, presented during Majlis Anugerah Cemerlang on 2 December 2026 by the Faculty of Informatics and Computing (FIK), UniSZA.">
-            <div class="evidence-media" role="button" tabindex="0" data-open-evidence aria-label="Inspect Dean's List Award Semester 2">
-              <img src="assets/dean-sem2.png" alt="Dean's List Award Certificate for Semester II Sesi 2025/2026 at UniSZA" loading="lazy" style="object-position:center top;">
-              <div class="evidence-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                <strong>Dean's List · Sem 2</strong>
-                <code>assets/dean-sem2.png</code>
-              </div>
-            </div>
-            <div class="evidence-body">
-              <span class="pill pill--emerald" style="align-self:flex-start;">Academic</span>
-              <h3>Dean's List Award (Semester II, 2025/2026)</h3>
-              <p>Consecutive Dean's List recognition (2 Dec 2026, FIK UniSZA) proving sustained academic consistency.</p>
-              <div class="evidence-actions">
-                <button type="button" class="btn btn-ghost" data-open-evidence>Inspect Full View</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Technical Training -->
-          <article id="ev-networkpro" class="card evidence-card" data-category="training" data-title="NetworkPro Bootcamp — Professional Networking Skills Programme" data-file="assets/networkpro-bootcamp.png" data-pdf="assets/networkpro-bootcamp.pdf" data-caption="Certificate of Participation for the NetworkPro Bootcamp – Professional Networking Skills Programme, held 21–23 October 2026. Organized by the Faculty of Informatics and Computing, UniSZA, and co-organized by Forziq Sdn. Bhd.">
-            <div class="evidence-media" role="button" tabindex="0" data-open-evidence aria-label="Inspect NetworkPro Bootcamp Certificate">
-              <img src="assets/networkpro-bootcamp.png" alt="NetworkPro Bootcamp certificate of participation (21–23 October 2026)" loading="lazy" style="object-position:center top;">
-              <div class="evidence-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                <strong>NetworkPro Bootcamp</strong>
-                <code>assets/networkpro-bootcamp.png</code>
-              </div>
-            </div>
-            <div class="evidence-body">
-              <span class="pill pill--accent" style="align-self:flex-start;">Technical Training</span>
-              <h3>NetworkPro Bootcamp Certificate</h3>
-              <p>21–23 Oct 2026 · Professional Networking Skills Programme organized by FIK UniSZA &amp; Forziq Sdn. Bhd.</p>
-              <div class="evidence-actions">
-                <button type="button" class="btn btn-ghost" data-open-evidence>Inspect Full View</button>
-                <a href="assets/networkpro-bootcamp.pdf" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem;font-weight:600;">Open PDF ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Leadership 1 -->
-          <article id="ev-roboshop1" class="card evidence-card" data-category="leadership" data-title="Roboshop Technologies — Stage Presentation &amp; Workshop Lead" data-file="assets/roboshop-trainer-1.jpg" data-caption="Delivering a live STEM / MakeCode technical workshop on stage at an MDEC event as STEM Tech Trainer and Head of Trainer at Roboshop Technologies—evidencing leadership, stage composure, and clear technical communication.">
-            <div class="evidence-media" role="button" tabindex="0" data-open-evidence aria-label="Inspect Roboshop Technologies session photo">
-              <img src="assets/roboshop-trainer-1.jpg" alt="Leading a live STEM MakeCode workshop on stage at an MDEC event" loading="lazy" style="object-position:center 20%;">
-              <div class="evidence-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                <strong>Roboshop · Session Leadership</strong>
-                <code>assets/roboshop-trainer-1.jpg</code>
-              </div>
-            </div>
-            <div class="evidence-body">
-              <span class="pill pill--amber" style="align-self:flex-start;">Leadership &amp; Work</span>
-              <h3>Roboshop Technologies — Session Lead</h3>
-              <p>Stage presentation &amp; live workshop delivery as Head of Trainer during a STEM / MDEC event.</p>
-              <div class="evidence-actions">
-                <button type="button" class="btn btn-ghost" data-open-evidence>Inspect Full View</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Leadership 2 -->
-          <article id="ev-roboshop2" class="card evidence-card" data-category="leadership" data-title="Roboshop Technologies — Hands-On Mentoring &amp; Troubleshooting" data-file="assets/roboshop-trainer-2.jpg" data-caption="Hands-on robotics kit mentoring and real-time hardware troubleshooting with STEM students at Roboshop Technologies—reinforcing patience, attention to detail, and systematic fault isolation.">
-            <div class="evidence-media" role="button" tabindex="0" data-open-evidence aria-label="Inspect Roboshop Technologies mentoring photo">
-              <img src="assets/roboshop-trainer-2.jpg" alt="Hands-on robotics mentoring and live troubleshooting with STEM students" loading="lazy" style="object-position:center 20%;">
-              <div class="evidence-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                <strong>Roboshop · Hands-On Mentoring</strong>
-                <code>assets/roboshop-trainer-2.jpg</code>
-              </div>
-            </div>
-            <div class="evidence-body">
-              <span class="pill pill--amber" style="align-self:flex-start;">Leadership &amp; Work</span>
-              <h3>Roboshop Technologies — Mentoring</h3>
-              <p>Hands-on hardware mentoring and real-time robotics kit troubleshooting with students.</p>
-              <div class="evidence-actions">
-                <button type="button" class="btn btn-ghost" data-open-evidence>Inspect Full View</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Job Market Snapshot -->
-          <article id="ev-jobad" class="card evidence-card" data-category="market" data-title="Hong Leong Bank Berhad — SOC Analyst (LinkedIn Malaysia)" data-file="assets/job-ad-soc-my.png" data-caption="Real Malaysian SOC Analyst job listing captured from LinkedIn: Hong Leong Bank Berhad — SOC Analyst (Selangor, Malaysia · On-site · Full-time), verifying active local demand in Malaysia's banking sector.">
-            <div class="evidence-media evidence-media--contain" role="button" tabindex="0" data-open-evidence aria-label="Inspect Hong Leong Bank SOC Analyst job advertisement">
-              <img src="assets/job-ad-soc-my.png" alt="LinkedIn job listing for SOC Analyst at Hong Leong Bank Berhad in Selangor, Malaysia" loading="lazy">
-              <div class="evidence-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                <strong>SOC Analyst Job Ad (MY)</strong>
-                <code>assets/job-ad-soc-my.png</code>
-              </div>
-            </div>
-            <div class="evidence-body">
-              <span class="pill pill--indigo" style="align-self:flex-start;">Job Market</span>
-              <h3>Hong Leong Bank — SOC Analyst</h3>
-              <p>Selangor, Malaysia · Full-time on-site listing from LinkedIn confirming banking-sector demand.</p>
-              <div class="evidence-actions">
-                <button type="button" class="btn btn-ghost" data-open-evidence>Inspect Full View</button>
-                <a href="#references" class="mono" style="font-size:0.74rem;">Portals ↓</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="contact-strip reveal">
-          <div>
-            <h3 style="font-size:1.05rem;margin-block-end:0.2rem;">Professional Profile &amp; Direct Contact</h3>
-            <p style="font-size:0.88rem;">Open to networking, blue-team mentorship, and <strong>October 2027 (Semester 5)</strong> cybersecurity internship opportunities.</p>
-          </div>
-          <div class="contact-strip-links">
-            <a href="https://www.linkedin.com/in/wankhairulhakim" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Connect on LinkedIn</a>
-            <a href="mailto:wankhairulhakim00@gmail.com" class="btn btn-secondary">Email Me</a>
-            <button type="button" class="btn btn-ghost" data-copy-email="wankhairulhakim00@gmail.com">Copy Email</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         10 / CAREER RESEARCH & ACADEMIC REFERENCES
-         ================================================================ -->
-    <section id="references" class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-kicker">10 / Evidence &amp; References</p>
-          <h2 class="section-title">Career Market Portals &amp; Authoritative Sources</h2>
-          <p class="section-lead">All role definitions, future industry developments, certification tracks, and regulatory context cited throughout this portfolio link directly to credible sources below.</p>
-        </header>
-
-        <h3 class="sub-heading">Portfolio Evidence Quick-Jump</h3>
         <div class="portal-grid reveal">
-          <a href="#ev-dean1" class="card card--interactive portal-card">
-            <h3>Dean's List Awards <span aria-hidden="true">↑</span></h3>
-            <p>Semester I &amp; II Sesi 2025/2026 certificates issued by FIK UniSZA (2 Dec 2026).</p>
+          <a href="https://www.linkedin.com/jobs/soc-analyst-jobs-malaysia/" target="_blank" rel="noopener noreferrer" class="card portal-card">
+            <h3>LinkedIn Malaysia <span>↗</span></h3>
+            <p>Live SOC Analyst and cybersecurity roles.</p>
           </a>
-          <a href="#ev-networkpro" class="card card--interactive portal-card">
-            <h3>NetworkPro Bootcamp <span aria-hidden="true">↑</span></h3>
-            <p>21–23 Oct 2026 professional networking certificate (PDF + preview).</p>
+          <a href="https://www.jobstreet.com.my/soc-analyst-jobs" target="_blank" rel="noopener noreferrer" class="card portal-card">
+            <h3>JobStreet Malaysia <span>↗</span></h3>
+            <p>Local entry-level security job postings.</p>
           </a>
-          <a href="#ev-roboshop1" class="card card--interactive portal-card">
-            <h3>Roboshop Leadership <span aria-hidden="true">↑</span></h3>
-            <p>Head of Trainer stage session &amp; hands-on technical mentoring photos.</p>
+          <a href="https://malaysia.indeed.com/q-soc-analyst-jobs.html" target="_blank" rel="noopener noreferrer" class="card portal-card">
+            <h3>Indeed Malaysia <span>↗</span></h3>
+            <p>Cross-sector skills and tool requirements.</p>
           </a>
-          <a href="#ev-jobad" class="card card--interactive portal-card">
-            <h3>Hong Leong Bank Job Ad <span aria-hidden="true">↑</span></h3>
-            <p>Verified LinkedIn Malaysia SOC Analyst listing (Selangor, Full-time).</p>
-          </a>
-        </div>
-
-        <h3 class="sub-heading">Malaysian Job Market Research Portals</h3>
-        <div class="portal-grid reveal">
-          <a href="https://www.linkedin.com/jobs/soc-analyst-jobs-malaysia/" target="_blank" rel="noopener noreferrer" class="card card--interactive portal-card">
-            <h3>LinkedIn Jobs Malaysia <span aria-hidden="true">↗</span></h3>
-            <p>Live SOC Analyst, CTI, and Network Security listings across banks, telcos, and MSSPs.</p>
-          </a>
-          <a href="https://www.jobstreet.com.my/soc-analyst-jobs" target="_blank" rel="noopener noreferrer" class="card card--interactive portal-card">
-            <h3>JobStreet Malaysia <span aria-hidden="true">↗</span></h3>
-            <p>Local entry-level Tier-1 SOC Analyst requirements, shift structures, and intern postings.</p>
-          </a>
-          <a href="https://malaysia.indeed.com/q-soc-analyst-jobs.html" target="_blank" rel="noopener noreferrer" class="card card--interactive portal-card">
-            <h3>Indeed Malaysia <span aria-hidden="true">↗</span></h3>
-            <p>Broad cross-sector listings verifying common technical toolsets (SIEM, TCP/IP, EDR).</p>
-          </a>
-          <a href="https://www.glassdoor.com/Job/malaysia-soc-analyst-jobs-SRCH_IL.0,8_IN170_KO9,20.htm" target="_blank" rel="noopener noreferrer" class="card card--interactive portal-card">
-            <h3>Glassdoor Malaysia <span aria-hidden="true">↗</span></h3>
-            <p>Role reviews, interview themes, and typical compensation benchmarks for analysts.</p>
+          <a href="https://www.glassdoor.com/Job/malaysia-soc-analyst-jobs-SRCH_IL.0,8_IN170_KO9,20.htm" target="_blank" rel="noopener noreferrer" class="card portal-card">
+            <h3>Glassdoor Malaysia <span>↗</span></h3>
+            <p>Role reviews and salary benchmarks.</p>
           </a>
         </div>
 
-        <h3 class="sub-heading">Numbered References ([1]–[14])</h3>
         <ol class="ref-list reveal">
-          <li id="ref-1" class="ref-item">
-            <span class="ref-id">[1]</span>
-            <div class="ref-content">
-              <strong>NIST NICE Workforce Framework for Cybersecurity (SP 800-181r1)</strong>
-              Work roles for Cyber Defense Analyst, Threat Intelligence, and Network Security Engineering.
-              <a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center" target="_blank" rel="noopener noreferrer" class="ref-link">nist.gov ↗</a>
-            </div>
-          </li>
-          <li id="ref-2" class="ref-item">
-            <span class="ref-id">[2]</span>
-            <div class="ref-content">
-              <strong>U.S. Bureau of Labor Statistics — Information Security Analysts</strong>
-              Occupational Outlook Handbook detailing projected growth, duties, and median career outlook.
-              <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" target="_blank" rel="noopener noreferrer" class="ref-link">bls.gov ↗</a>
-            </div>
-          </li>
-          <li id="ref-3" class="ref-item">
-            <span class="ref-id">[3]</span>
-            <div class="ref-content">
-              <strong>MITRE ATT&amp;CK® Enterprise Knowledge Base</strong>
-              Industry-standard adversary tactics, techniques, and detection mapping matrix for SOC &amp; CTI teams.
-              <a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer" class="ref-link">attack.mitre.org ↗</a>
-            </div>
-          </li>
-          <li id="ref-4" class="ref-item">
-            <span class="ref-id">[4]</span>
-            <div class="ref-content">
-              <strong>CompTIA Security+ (SY0-701) &amp; CySA+ (CS0-003)</strong>
-              Vendor-neutral certification exam objectives covering threat detection, SIEM monitoring, and IR.
-              <a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer" class="ref-link">comptia.org ↗</a>
-            </div>
-          </li>
-          <li id="ref-5" class="ref-item">
-            <span class="ref-id">[5]</span>
-            <div class="ref-content">
-              <strong>Cisco CyberOps Associate, CCNA &amp; Networking Academy</strong>
-              Networking and security operations certification pathways and free NetAcad learning tracks.
-              <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer" class="ref-link">netacad.com ↗</a>
-            </div>
-          </li>
-          <li id="ref-6" class="ref-item">
-            <span class="ref-id">[6]</span>
-            <div class="ref-content">
-              <strong>OWASP Top 10 Web Application Security Risks</strong>
-              Core taxonomy of critical web vulnerabilities relevant to HTTP/WAF monitoring and log triage.
-              <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="ref-link">owasp.org ↗</a>
-            </div>
-          </li>
-          <li id="ref-7" class="ref-item">
-            <span class="ref-id">[7]</span>
-            <div class="ref-content">
-              <strong>NIST SP 800-61 — Computer Security Incident Handling Guide</strong>
-              Structured incident response lifecycle guidance for detection, containment, and recovery.
-              <a href="https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final" target="_blank" rel="noopener noreferrer" class="ref-link">csrc.nist.gov ↗</a>
-            </div>
-          </li>
-          <li id="ref-8" class="ref-item">
-            <span class="ref-id">[8]</span>
-            <div class="ref-content">
-              <strong>NIST Artificial Intelligence Risk Management Framework (AI RMF 1.0)</strong>
-              Framework addressing trustworthiness, risk governance, and emerging AI threats in operations.
-              <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer" class="ref-link">nist.gov ↗</a>
-            </div>
-          </li>
-          <li id="ref-9" class="ref-item">
-            <span class="ref-id">[9]</span>
-            <div class="ref-content">
-              <strong>Cloud Security Alliance (CSA) — Top Threats &amp; Cloud Security Guidance</strong>
-              Industry guidance on hybrid telemetry, IAM risks, and cloud-native security operations.
-              <a href="https://cloudsecurityalliance.org/" target="_blank" rel="noopener noreferrer" class="ref-link">cloudsecurityalliance.org ↗</a>
-            </div>
-          </li>
-          <li id="ref-10" class="ref-item">
-            <span class="ref-id">[10]</span>
-            <div class="ref-content">
-              <strong>NIST SP 800-207 — Zero Trust Architecture</strong>
-              Foundational standard defining identity-centric continuous verification over implicit network trust.
-              <a href="https://csrc.nist.gov/publications/detail/sp/800-207/final" target="_blank" rel="noopener noreferrer" class="ref-link">csrc.nist.gov ↗</a>
-            </div>
-          </li>
-          <li id="ref-11" class="ref-item">
-            <span class="ref-id">[11]</span>
-            <div class="ref-content">
-              <strong>SANS Institute — SOC Survey &amp; Security Operations Resources</strong>
-              Annual benchmark covering SOC staffing, automation adoption, alert volume, and analyst skills.
-              <a href="https://www.sans.org/" target="_blank" rel="noopener noreferrer" class="ref-link">sans.org ↗</a>
-            </div>
-          </li>
-          <li id="ref-12" class="ref-item">
-            <span class="ref-id">[12]</span>
-            <div class="ref-content">
-              <strong>TryHackMe — SOC Level 1 Learning Path</strong>
-              Hands-on blue-team curriculum covering SIEM, Wireshark, endpoint monitoring, and phishing triage.
-              <a href="https://tryhackme.com/path/outline/soclevel1" target="_blank" rel="noopener noreferrer" class="ref-link">tryhackme.com ↗</a>
-            </div>
-          </li>
-          <li id="ref-13" class="ref-item">
-            <span class="ref-id">[13]</span>
-            <div class="ref-content">
-              <strong>NACSA &amp; CyberSecurity Malaysia — Cyber Security Act 2024 (Act 854)</strong>
-              National cybersecurity legislation establishing incident reporting and compliance duties for NCII entities.
-              <a href="https://www.nacsa.gov.my/" target="_blank" rel="noopener noreferrer" class="ref-link">nacsa.gov.my ↗</a>
-            </div>
-          </li>
-          <li id="ref-14" class="ref-item">
-            <span class="ref-id">[14]</span>
-            <div class="ref-content">
-              <strong>Universiti Sultan Zainal Abidin (UniSZA) — Faculty of Informatics &amp; Computing</strong>
-              Home faculty for the Bachelor of Computer Science (Computer Network Security) with Honours programme.
-              <a href="https://fik.unisza.edu.my/" target="_blank" rel="noopener noreferrer" class="ref-link">fik.unisza.edu.my ↗</a>
-            </div>
-          </li>
+          <li id="ref-1" class="ref-item"><span class="ref-num">[1]</span><div class="ref-content"><strong>NIST NICE Cybersecurity Workforce Framework</strong>Work roles for Cyber Defense, CTI, and Network Security. <a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center" target="_blank" rel="noopener noreferrer">nist.gov ↗</a></div></li>
+          <li id="ref-2" class="ref-item"><span class="ref-num">[2]</span><div class="ref-content"><strong>U.S. Bureau of Labor Statistics</strong>Information Security Analysts occupational outlook. <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" target="_blank" rel="noopener noreferrer">bls.gov ↗</a></div></li>
+          <li id="ref-3" class="ref-item"><span class="ref-num">[3]</span><div class="ref-content"><strong>MITRE ATT&amp;CK Enterprise Framework</strong>Adversary tactics, techniques, and detection mapping. <a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">attack.mitre.org ↗</a></div></li>
+          <li id="ref-4" class="ref-item"><span class="ref-num">[4]</span><div class="ref-content"><strong>CompTIA Security+ &amp; CySA+</strong>Certification tracks for threat detection and monitoring. <a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer">comptia.org ↗</a></div></li>
+          <li id="ref-5" class="ref-item"><span class="ref-num">[5]</span><div class="ref-content"><strong>Cisco NetAcad, CyberOps &amp; CCNA</strong>Networking and security operations learning pathways. <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">netacad.com ↗</a></div></li>
+          <li id="ref-6" class="ref-item"><span class="ref-num">[6]</span><div class="ref-content"><strong>OWASP Top 10</strong>Critical web application security risks for log triage. <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">owasp.org ↗</a></div></li>
+          <li id="ref-7" class="ref-item"><span class="ref-num">[7]</span><div class="ref-content"><strong>NIST SP 800-61</strong>Computer Security Incident Handling Guide. <a href="https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov ↗</a></div></li>
+          <li id="ref-8" class="ref-item"><span class="ref-num">[8]</span><div class="ref-content"><strong>NIST AI Risk Management Framework (AI RMF)</strong>Guidance on trustworthy AI and emerging AI threats. <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">nist.gov ↗</a></div></li>
+          <li id="ref-9" class="ref-item"><span class="ref-num">[9]</span><div class="ref-content"><strong>Cloud Security Alliance (CSA)</strong>Top cloud threats and hybrid telemetry guidance. <a href="https://cloudsecurityalliance.org/" target="_blank" rel="noopener noreferrer">cloudsecurityalliance.org ↗</a></div></li>
+          <li id="ref-10" class="ref-item"><span class="ref-num">[10]</span><div class="ref-content"><strong>NIST SP 800-207: Zero Trust Architecture</strong>Identity-centric continuous verification standard. <a href="https://csrc.nist.gov/publications/detail/sp/800-207/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov ↗</a></div></li>
+          <li id="ref-11" class="ref-item"><span class="ref-num">[11]</span><div class="ref-content"><strong>SANS Institute: SOC Survey</strong>Benchmarks on alert volume, automation, and skills. <a href="https://www.sans.org/" target="_blank" rel="noopener noreferrer">sans.org ↗</a></div></li>
+          <li id="ref-12" class="ref-item"><span class="ref-num">[12]</span><div class="ref-content"><strong>TryHackMe: SOC Level 1 Path</strong>Hands-on curriculum for SIEM and incident triage. <a href="https://tryhackme.com/path/outline/soclevel1" target="_blank" rel="noopener noreferrer">tryhackme.com ↗</a></div></li>
+          <li id="ref-13" class="ref-item"><span class="ref-num">[13]</span><div class="ref-content"><strong>NACSA &amp; Cyber Security Act 2024 (Act 854)</strong>Malaysia incident reporting duties for NCII sectors. <a href="https://www.nacsa.gov.my/" target="_blank" rel="noopener noreferrer">nacsa.gov.my ↗</a></div></li>
+          <li id="ref-14" class="ref-item"><span class="ref-num">[14]</span><div class="ref-content"><strong>UniSZA: Faculty of Informatics &amp; Computing</strong>Home faculty of BCS (Computer Network Security) Hons. <a href="https://fik.unisza.edu.my/" target="_blank" rel="noopener noreferrer">fik.unisza.edu.my ↗</a></div></li>
         </ol>
 
-        <p class="disclaimer-note"><strong>Transparency Statement:</strong> Industry certifications mentioned in Sections 03 and 07 (e.g., CompTIA Security+, CySA+, Cisco CyberOps Associate, CCNA, BTL1, CTIA) represent benchmark qualifications and planned future milestones—not currently held credentials. My current verified achievements are listed in Section 09.</p>
+        <p class="note-strip"><strong>Note:</strong> Industry certifications listed in Career Exploration and Development Plan are future target milestones, not currently held credentials. Current verified achievements appear in Section 07.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Wan Khairul Hakim bin Wan Kaswadi</strong> · Matric <code>086240</code>
-        <br>
-        <span>Universiti Sultan Zainal Abidin (UniSZA) — BCS (Computer Network Security) with Honours</span>
-      </div>
-      <div class="footer-meta">
-        CSA30203 Special Topics in Computer Network Security · © 2026
-      </div>
+  <footer class="footer">
+    <div class="container">
+      <span class="kim-logo">KIM</span>
+      <p><strong>Wan Khairul Hakim bin Wan Kaswadi</strong> · Matric 086240</p>
+      <p class="footer-small">CSA30203 Special Topics in Computer Network Security · Universiti Sultan Zainal Abidin (UniSZA) · © 2026</p>
     </div>
   </footer>
 
-  <!-- Scroll to Top Button -->
-  <button type="button" id="scrollTopBtn" class="icon-btn" aria-label="Scroll back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="m18 15-6-6-6 6"/>
-    </svg>
-  </button>
+  <!-- Interactive Lightbox Modal (<dialog closedby="any">) -->
+  <dialog id="evidenceDialog" closedby="any" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <h2 id="modalTitle">Evidence Preview</h2>
+        <span id="modalCounter" class="modal-counter">1 / 6</span>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="modal-close" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
 
-  <!-- Native Accessible Lightbox Dialog (Modern Web Guidance) -->
-  <dialog id="evidenceDialog" closedby="any" aria-labelledby="dialogTitle">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <h2 id="dialogTitle">Evidence Preview</h2>
-        <form method="dialog">
-          <button type="submit" class="icon-btn" aria-label="Close preview">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </form>
-      </div>
-      <div class="dialog-body">
-        <img id="dialogImg" src="" alt="" hidden>
-        <div id="dialogMissing" class="dialog-missing">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <strong>File not placed in folder yet</strong>
-          <p style="font-size:0.88rem;">Drop your image using the exact filename below and refresh this page:</p>
-          <code id="dialogFilename" style="padding:0.35rem 0.75rem;border-radius:8px;border:1px dashed var(--border-accent);background:var(--surface);color:var(--accent);">assets/file.jpg</code>
-        </div>
-        <p id="dialogCaption" class="dialog-caption"></p>
-        <a id="dialogPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" hidden>
-          <span>Open Original PDF ↗</span>
-        </a>
-      </div>
+    <div class="modal-body">
+      <button type="button" id="modalPrev" class="modal-arrow" aria-label="Previous evidence">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <img id="modalImg" src="" alt="">
+      <button type="button" id="modalNext" class="modal-arrow" aria-label="Next evidence">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-footer">
+      <p id="modalCaption" class="modal-caption"></p>
+      <a id="modalPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" hidden>Open Official PDF ↗</a>
+      <span class="sticker-hint">✦ click arrows or press Esc to navigate ✦</span>
     </div>
   </dialog>
-
-  <!-- Accessible Floating Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
 </body>
